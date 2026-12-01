@@ -359,7 +359,7 @@ button{min-height:40px;cursor:pointer}
     </div>
     <div class="card report-card">
       <h3 style="margin:0 0 10px;font-size:16px">付费版（正式版上线后开通）</h3>
-      <div class="dim-row"><span>每天练习时长</span><b>30 分钟</b></div>
+      <div class="dim-row"><span>每天练习时长</span><b>月卡 2 小时 / 学期、年卡无限练</b></div>
       <div class="dim-row"><span>发音评测</span><b>音素级逐词评测</b></div>
       <div class="dim-row"><span>对话</span><b>真大模型实时对话</b></div>
       <div class="dim-row"><span>数据</span><b>账号云端同步，换设备不丢</b></div>
@@ -367,9 +367,9 @@ button{min-height:40px;cursor:pointer}
     </div>
   </div>
   <div class="scene-grid" style="margin-top:14px">
-    <div class="card report-card" style="text-align:center"><h3 style="margin:0">月卡</h3><div class="big-score" style="font-size:36px">¥9.9</div><p style="color:var(--muted);font-size:13.5px;margin:4px 0 12px">先试一个月，每天 30 分钟</p><button class="btn-outline" onclick="buyPlan('月卡 9.9 元')">选月卡</button></div>
-    <div class="card report-card" style="text-align:center;border-color:var(--blue)"><h3 style="margin:0">学期卡 · 最划算</h3><div class="big-score" style="font-size:36px">¥29.9</div><p style="color:var(--muted);font-size:13.5px;margin:4px 0 12px">一学期每天 30 分钟，够备考一轮</p><button class="btn-primary" onclick="buyPlan('学期卡 29.9 元')">选学期卡</button></div>
-    <div class="card report-card" style="text-align:center"><h3 style="margin:0">年卡</h3><div class="big-score" style="font-size:36px">¥59.9</div><p style="color:var(--muted);font-size:13.5px;margin:4px 0 12px">全年每天 30 分钟，长期练最省</p><button class="btn-outline" onclick="buyPlan('年卡 59.9 元')">选年卡</button></div>
+    <div class="card report-card" style="text-align:center"><h3 style="margin:0">月卡</h3><div class="big-score" style="font-size:36px">¥9.9</div><p style="color:var(--muted);font-size:13.5px;margin:4px 0 12px">先试一个月，每天 2 小时</p><button class="btn-outline" onclick="buyPlan('月卡 9.9 元')">选月卡</button></div>
+    <div class="card report-card" style="text-align:center;border-color:var(--blue)"><h3 style="margin:0">学期卡 · 最划算</h3><div class="big-score" style="font-size:36px">¥29.9</div><p style="color:var(--muted);font-size:13.5px;margin:4px 0 12px">一学期无限练，够备考一轮</p><button class="btn-primary" onclick="buyPlan('学期卡 29.9 元')">选学期卡</button></div>
+    <div class="card report-card" style="text-align:center"><h3 style="margin:0">年卡</h3><div class="big-score" style="font-size:36px">¥59.9</div><p style="color:var(--muted);font-size:13.5px;margin:4px 0 12px">全年无限练，长期练最省</p><button class="btn-outline" onclick="buyPlan('年卡 59.9 元')">选年卡</button></div>
   </div>
   <p class="note">说明：这是 Demo，付费按钮只做演示，不会真的扣钱。正式版才会接入支付、真大模型对话、Azure/讯飞音素级发音评测、云端数据库和防刷机制；本 Demo 的对话为本地规则模拟、发音分为浏览器可测范围内的近似评测、数据只存在你这台设备上。</p>
 </div></section>
@@ -1202,7 +1202,7 @@ function obSubmit(){
 function obSkip(){ onboarded=true; persist(); $('onboard').style.display='none'; }
 
 /* ---------- 付费（Demo 演示） ---------- */
-function buyPlan(name){ showToast('这是 Demo：「'+name+'」只做演示，不会真的扣钱。正式版接入支付后可开通，每天可练 30 分钟'); }
+function buyPlan(name){ showToast('这是 Demo：「'+name+'」只做演示，不会真的扣钱。正式版接入支付后可开通，按所选卡的时长练'); }
 
 /* ---------- 初始化 ---------- */
 if(userName){ $('userBtn').textContent='👤 '+userName; $('loginState').textContent='已登录为「'+userName+'」（已保存在本设备）。'; $('nickInput').value=userName; }
