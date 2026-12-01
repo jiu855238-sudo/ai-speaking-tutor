@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>开口练英语，等级看得见 · AI口语陪练</title>
+<style>
+:root{
+  --bg:#f4f6fb; --surface:#ffffff; --surface2:#f8f9fc; --line:#e6e8ef; --text:#101828; --muted:#667085; --muted2:#98a2b3;
+  --blue:#2563eb; --blue-dark:#1d4ed8; --blue-soft:#eff4ff; --green:#027a48; --green-soft:#ecfdf3; --amber:#b54708; --amber-soft:#fffaeb; --red:#b42318;
+  --radius:18px; --shadow:0 4px 24px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1117; --surface:#171a23; --surface2:#1e222f; --line:#2a2f42; --text:#f2f4f7; --muted:#b8c0d0; --muted2:#8a94a8; --blue-soft:#1e2a4a; --green-soft:#0f2e22; --amber-soft:#2e2410; --shadow:none; }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+button,input{font:inherit}
+button{min-height:40px;cursor:pointer}
+.topbar{background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:12px;position:sticky;top:0;z-index:30;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.brand-badge{width:36px;height:36px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:19px}
+.brand small{display:block;font-size:11px;font-weight:500;color:var(--muted);line-height:1}
+.nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.nav button{border:0;background:transparent;padding:8px 12px;border-radius:999px;font-size:14px;color:var(--text)}
+.nav button.active{background:var(--blue-soft);color:var(--blue);font-weight:700}
+.btn-primary{background:var(--blue);color:#fff;border:0;padding:10px 18px;border-radius:999px;font-weight:700}
+.btn-outline{background:var(--surface);border:1px solid var(--line);padding:9px 14px;border-radius:999px}
+.btn-ghost{background:transparent;border:0;color:var(--muted)}
+.quota{font-size:12px;background:var(--amber-soft);color:var(--amber);border-radius:999px;padding:6px 10px;font-weight:700}
+.quota.warn{background:#fef3f2;color:var(--red);animation:pulse 1.2s infinite}
+.daily-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:760px){.daily-grid{grid-template-columns:1fr}}
+.daily-card{padding:18px 20px}
+.daily-card h3{margin:0 0 6px;font-size:16px}
+.daily-card p{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.6}
+.quota-warn{display:none;background:#fef3f2;border:1px solid #fecdca;color:var(--red);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 16px 10px}
+.quota-warn.show{display:block}
+.dim-explain{font-size:13.5px;color:var(--muted);padding:8px 0;border-bottom:1px dashed var(--line);line-height:1.6}
+.dim-explain b{color:var(--text)}
+.place-q{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.place-q textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);min-height:56px;font:inherit;margin-top:8px}
+.place-timer{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.wrap{max-width:1200px;margin:0 auto;padding:16px}
+.view{display:none}.view.active{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.hero{background:#101828;color:#fff;border-radius:20px;padding:40px 26px 36px;text-align:center}
+.hero h1{margin:0;font-size:52px;letter-spacing:-.02em;line-height:1.12;font-weight:900}
+.hero p.sub{color:#d0d5dd;max-width:640px;margin:14px auto 0;font-size:16.5px;line-height:1.7}
+.hero .cta{margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hero .cta .btn-outline{background:transparent;color:#fff;border-color:#475467}
+.hero-start-btn{background:var(--blue);color:#fff;border:0;border-radius:999px;font-weight:800;font-size:22px;padding:18px 42px;min-height:64px;box-shadow:0 10px 28px rgba(37,99,235,.45);width:auto}
+@media(max-width:560px){.hero-start-btn{width:100%;font-size:23px;padding:20px 24px}}
+.speed-bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 6px}
+.speed-bar span{font-size:12.5px;color:var(--muted);font-weight:700;padding:0 6px}
+.speed-bar button{border:0;background:transparent;padding:7px 13px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--muted);min-height:34px}
+.speed-bar button.active{background:var(--blue);color:#fff}
+.home-back-btn{background:var(--text);color:var(--surface);border:0;border-radius:999px;padding:11px 18px;font-weight:800;font-size:15px}
+.report-loose p,.report-loose .dim-explain{line-height:1.9!important}
+#view-report .report-card p{line-height:1.85}
+#view-report .dim-explain{line-height:1.85;padding:10px 0}
+.lvl-strip{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:24px;flex-wrap:wrap;font-size:14px}
+.lvl-strip b{background:#1d2939;border:1px solid #344054;padding:8px 14px;border-radius:999px}
+.lvl-strip span{color:#98a2b3}
+.sells{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+@media(max-width:760px){.sells{grid-template-columns:1fr}.hero h1{font-size:40px;line-height:1.15}}
+.sell{padding:20px}.sell .n{font-size:26px}.sell h3{margin:8px 0 6px;font-size:16px}.sell p{margin:0;color:var(--muted);font-size:14px}
+.sec-title{font-size:19px;margin:26px 0 12px}
+.scene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:900px){.scene-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.scene-grid{grid-template-columns:1fr}}
+.scene-card{padding:16px;text-align:left;width:100%}
+.scene-card .ico{font-size:28px}
+.scene-card h4{margin:8px 0 4px;font-size:15px}
+.scene-card p{margin:0 0 10px;color:var(--muted);font-size:13px}
+.tag{display:inline-block;font-size:11.5px;background:var(--blue-soft);color:var(--blue-dark);border-radius:999px;padding:3px 9px;margin-right:6px;font-weight:700}
+.tag.gray{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.levels-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:760px){.levels-mini{grid-template-columns:repeat(2,1fr)}}
+.lvl-mini{padding:13px}.lvl-mini b{color:var(--blue)}.lvl-mini p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+/* practice */
+.practice-layout{display:grid;grid-template-columns:250px 1fr;gap:14px}
+@media(max-width:820px){.practice-layout{grid-template-columns:1fr}}
+.sidebar{padding:14px;height:fit-content}
+.scenario{display:flex;gap:10px;width:100%;text-align:left;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;align-items:flex-start}
+.scenario.active{border-color:var(--blue);background:var(--blue-soft)}
+.scenario b{font-size:14px;display:block}.scenario span{font-size:12px;color:var(--muted);display:block;line-height:1.4}
+.scenario .ico{font-size:20px}
+.bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);width:0;transition:.4s}
+.chat-panel{display:flex;flex-direction:column;min-height:640px;overflow:hidden}
+.chat-head{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:8px}
+.chat-head h2{margin:0;font-size:16px}
+.pill{font-size:12px;background:var(--surface2);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+.messages{flex:1;padding:18px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:16px;max-height:56vh}
+.msg-row{display:flex;gap:10px;max-width:92%}
+.msg-row.user{align-self:flex-end;flex-direction:row-reverse}
+.avatar{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:16px}
+.avatar.ai{background:#101828;color:#fff}.avatar.me{background:var(--blue);color:#fff}
+.bubble{padding:12px 14px;border-radius:16px;font-size:15.5px}
+.ai .bubble{background:#f2f4f7;color:#101828;border-top-left-radius:4px}
+@media(prefers-color-scheme:dark){.ai .bubble{background:#242938;color:#fff}}
+.user .bubble{background:var(--blue);color:#fff;border-top-right-radius:4px}
+.bubble .zh{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.12);font-size:15.5px;line-height:1.6;color:#475467}
+.bubble.show-zh .zh{display:block}
+.subtitles-off .bubble .zh{display:none!important}
+.msg-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 10px;font-size:12.5px;min-height:32px}
+.chip.blue{color:var(--blue);background:var(--blue-soft);border-color:transparent}
+.time{font-size:11px;color:var(--muted2);margin-top:4px}
+.mode-bar{display:flex;gap:8px;margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px;width:fit-content;max-width:100%;flex-wrap:wrap}
+.mode-bar button{border:0;background:transparent;padding:9px 18px;border-radius:999px;font-weight:700;font-size:14.5px;color:var(--muted)}
+.mode-bar button.active{background:var(--blue);color:#fff}
+.mode-desc{font-size:13px;color:var(--muted);margin:0 0 12px}
+.suggestions{padding:0 16px 12px}
+.hint-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--amber-soft);border:1px solid #fedf89;color:var(--amber);border-radius:12px;padding:11px 14px;font-weight:700;font-size:14px;text-align:left}
+.hint-toggle small{font-weight:500;color:var(--muted)}
+.hint-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.hint-card{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--blue-soft);border:1px dashed #b2ccff;border-radius:12px;padding:11px 12px;color:var(--text);transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.hint-card:active{transform:scale(.97)}
+.hint-card.hint-picked{animation:hintPop .5s ease;border-color:var(--blue);border-style:solid;background:#dbeafe}
+@keyframes hintPop{0%{transform:scale(1)}30%{transform:scale(1.035)}55%{transform:scale(.98)}100%{transform:scale(1)}}
+.hint-toggle:active{transform:scale(.985)}
+.hint-toggle{transition:transform .15s ease}
+.hint-card .en{display:block;font-size:14.5px;font-weight:700;color:var(--blue-dark);line-height:1.4}
+.hint-card .zh{display:block;font-size:17px;color:var(--text);margin-top:4px;line-height:1.6;font-weight:600}
+.hint-card .spk{font-size:18px;flex-shrink:0;margin-top:1px}
+.hint-note{font-size:12px;color:var(--muted);margin:8px 0 0}
+.sug{border:1px dashed #b2ccff;background:var(--blue-soft);color:var(--blue-dark);padding:7px 11px;border-radius:999px;font-size:13px}
+.composer{border-top:1px solid var(--line);padding:14px 16px 16px}
+.input-row{display:flex;gap:8px}
+.input-row input{flex:1;border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:12px 16px;outline:none;min-width:0}
+.send-btn{background:var(--text);color:var(--surface);border:0;border-radius:999px;padding:0 18px;font-weight:700}
+.mic-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px;flex-wrap:wrap}
+.mic{width:76px;height:76px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:32px;display:grid;place-items:center;box-shadow:0 8px 20px rgba(37,99,235,.35);touch-action:manipulation}
+@media(max-width:760px){.mic{width:96px;height:96px;font-size:40px}.mic-row{gap:10px}.help-btn,.end-btn{padding:12px 14px}}
+.mic.recording,.mic.holding{background:#dc2626!important;animation:pulse 1s infinite;transform:scale(1.08);box-shadow:0 10px 28px rgba(220,38,38,.5)}
+.mic:active{transform:scale(1.06)}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.mic-hint{font-size:12.5px;color:var(--muted);text-align:center;width:100%}
+.end-btn{background:var(--red);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700}
+.help-btn{background:var(--amber-soft);color:var(--amber);border:1px solid #fedf89;border-radius:999px;padding:10px 16px;font-weight:700}
+/* report */
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.report-grid{grid-template-columns:1fr}}
+.report-card{padding:20px}
+.big-score{font-size:44px;font-weight:800;letter-spacing:-.03em}
+.dim-row{display:flex;justify-content:space-between;font-size:13.5px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.fix-box{background:var(--amber-soft);border:1px solid #fedf89;border-radius:14px;padding:16px}
+.fix-box .orig{color:var(--red);text-decoration:line-through}
+.fix-box .corr{color:var(--green);font-weight:700;font-size:17px}
+/* levels */
+.lvl-table{width:100%;border-collapse:collapse;font-size:14px}
+.lvl-table th,.lvl-table td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.lvl-table tr.mine{background:var(--blue-soft)}
+.roadmap{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.road-dot{flex:1;min-width:86px;text-align:center;padding:10px 6px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);font-size:12.5px}
+.road-dot.done{background:var(--green-soft);border-color:var(--green);color:var(--green);font-weight:700}
+.road-dot.now{background:var(--blue);color:#fff;font-weight:700;border-color:var(--blue)}
+/* history */
+.hist-item{display:flex;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.badge-lv{background:var(--blue);color:#fff;border-radius:8px;padding:2px 9px;font-weight:800;font-size:13px}
+/* login */
+.login-card{max-width:420px;margin:30px auto;padding:26px}
+.login-card input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--surface2)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#101828;color:#fff;padding:11px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.empty{text-align:center;padding:34px 12px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-badge">🎙️</div><div>开口练<small>AI 英语口语陪练</small></div></div>
+  <nav class="nav" id="mainNav">
+    <button data-view="home" class="active" onclick="go('home')">首页</button>
+    <button data-view="practice" onclick="go('practice')">练习</button>
+    <button data-view="report" onclick="go('report')">报告</button>
+    <button data-view="levels" onclick="go('levels')">等级 Lv1–Lv8</button>
+    <button data-view="placement" onclick="go('placement')">定级测试</button>
+    <button data-view="pricing" onclick="go('pricing')">付费</button>
+    <button data-view="history" onclick="go('history')">历史</button>
+    <span class="quota" id="quotaTag">今日免费额度 10:00</span>
+    <button class="btn-primary" id="userBtn" onclick="go('login')">登录</button>
+  </nav>
+</header>
+
+<!-- ============ HOME ============ -->
+<section class="view active" id="view-home"><div class="wrap">
+  <div class="hero">
+    <h1>开口练英语，等级看得见</h1>
+    <p class="sub">选个场景就能和 AI 开口聊，练完立刻拿到五维报告和你的 Lv 等级——知道自己在哪，下一级够什么。</p>
+    <div class="cta">
+      <button class="hero-start-btn" onclick="go('practice')">▶ 开始练习</button>
+      <button class="btn-outline" onclick="go('levels')">看看 Lv1–Lv8 能做什么</button>
+    </div>
+    <div class="lvl-strip"><b>Lv1 破冰开口</b><span>→</span><b>Lv4 完整表达</b><span>→</span><b>Lv8 自如交流</b></div>
+  </div>
+
+  <div class="daily-grid" id="homeDaily"></div>
+
+  <div class="sells">
+    <div class="card sell"><div class="n">🗣️</div><h3>① 随时开口</h3><p>AI 陪练不尴尬，像真人一样接话、追问，不打断、不当场纠错。卡壳了点「帮帮我」，马上给你一句能照读的提示。</p></div>
+    <div class="card sell"><div class="n">📊</div><h3>② 每次有反馈</h3><p>练完一份五维报告：流利度、发音、语法、词汇、完成度。而且每次只改 1 个最该改的问题——改得动，才改得掉。</p></div>
+    <div class="card sell"><div class="n">🪜</div><h3>③ 进步看得见</h3><p>自定评级 Lv1 到 Lv8，每级都用「能做什么事」定义。练一次，涨没涨分、离下一级差多少，一眼看清。</p></div>
+  </div>
+
+  <h2 class="sec-title">📚 场景库 · 选一个开始</h2>
+  <div class="scene-grid" id="homeScenes"></div>
+
+  <h2 class="sec-title">🪜 等级体系 · Lv1–Lv8 能做什么事</h2>
+  <div class="levels-mini" id="homeLevels"></div>
+  <p class="note">内部练习评级，参考 CEFR 与四级口试评分维度设计，仅供参考。</p>
+</div></section>
+
+<!-- ============ PRACTICE ============ -->
+<section class="view" id="view-practice"><div class="wrap">
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+    <button class="home-back-btn" onclick="go('home')">🏠 返回首页</button>
+    <div class="speed-bar" role="group" aria-label="AI 语速选择"><span>🔊 AI 语速（你自己选）</span><button data-rate="slow" onclick="setSpeechRate('slow')">慢速</button><button data-rate="normal" onclick="setSpeechRate('normal')">正常</button><button data-rate="fast" onclick="setSpeechRate('fast')">快速</button><span style="font-weight:500">背景已静音，只听 AI 说话</span></div>
+  </div>
+  <div class="mode-bar" role="tablist" aria-label="练习模式">
+    <button id="modeGuidedBtn" class="active" onclick="switchMode('guided')">🎯 闯关模式</button>
+    <button id="modeFreeBtn" onclick="switchMode('free')">💬 自由聊天</button>
+  </div>
+  <p class="mode-desc" id="modeDesc">闯关模式：选一个场景，一步一步练完，结束生成五维报告。</p>
+  <div class="practice-layout">
+    <aside class="card sidebar">
+      <div id="guidedSidebar">
+      <h3 style="margin:4px 0 10px;font-size:15px">📚 选择练习场景</h3>
+      <div id="scenarioList"></div>
+      <div style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>本场景进度</span><span id="progressText">0 / 6 轮</span></div>
+        <div class="bar" style="margin-top:6px"><i id="progressBar"></i></div>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);line-height:1.6">练中 AI 只接话、追问，不打断纠错；纠错和评分都放在练完的报告里。练满几轮后点「结束练习」生成报告。</p>
+      <div id="sceneGoal" style="background:var(--green-soft);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.6"></div>
+      </div>
+      <div id="freeSidebar" style="display:none">
+        <h3 style="margin:4px 0 10px;font-size:15px">💬 自由聊天</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 10px">想聊什么就聊什么，不用按步骤走。可以聊今天过得怎么样、电影、旅行、工作，或者直接用中文说一句，让 AI 陪你用英文聊下去。</p>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 6px"><b style="color:var(--text)">可以这样开头：</b></p>
+        <p style="font-size:13px;color:var(--muted);line-height:1.8;margin:0">· I watched a movie last night.<br>· I want to talk about travel.<br>· Today I am very tired.<br>· Can we talk about food?</p>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:12px">自由聊天不计闯关进度，也不会生成报告；想练报告，随时切回闯关模式。</p>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted)">⏱ 今日免费额度：<b id="quotaText">10 分 00 秒</b>（每天 10 分钟，超限会提示）</p>
+    </aside>
+    <main class="card chat-panel">
+      <div class="chat-head">
+        <h2>💬 <span id="chatTitle">对话</span></h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="pill" id="sceneTag"></span>
+          <button class="pill" id="subToggle" onclick="toggleSubs()">字幕：开</button>
+        </div>
+      </div>
+      <div class="quota-warn" id="quotaWarn">⏱ 今日免费额度只剩 1 分钟了，把这一轮说完就好，练完记得看报告。</div>
+      <div class="quota-warn" id="micError" style="background:var(--amber-soft);border-color:#fedf89;color:var(--amber)"></div>
+      <div class="messages" id="messages"></div>
+      <div class="suggestions" id="suggestions"></div>
+      <div class="composer">
+        <div class="input-row">
+          <input id="textInput" placeholder="不方便开口？打字练也行，例如：I have a reservation under Leo." onkeydown="if(event.key==='Enter')sendText()">
+          <button class="send-btn" onclick="sendText()">发送</button>
+        </div>
+        <div class="mic-row">
+          <button class="help-btn" id="helpBtn" onclick="helpMe()">💡 帮帮我</button>
+          <button class="mic" id="micBtn" aria-label="按住说话，松开结束" onpointerdown="micPressStart(event)" onpointerup="micPressEnd(event)" onpointercancel="micPressEnd(event)" onpointerleave="micPressEnd(event)" oncontextmenu="return false">🎤</button>
+          <button class="end-btn" id="endBtn" onclick="finishPractice()">结束练习 → 看报告</button>
+          <div class="mic-hint" id="micHint">按住麦克风说话，松开马上停（Chrome 效果最好）· AI 会用语音回复 + 实时字幕</div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div></section>
+
+<!-- ============ REPORT ============ -->
+<section class="view" id="view-report"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <h2 class="sec-title" style="margin:6px 0">📊 本次练习报告</h2>
+    <button class="home-back-btn" onclick="go('home')">🏠 返回首页</button>
+  </div>
+  <div id="reportBody" class="report-loose"></div>
+  <p class="note">内部练习评级，参考 CEFR 与四级口试评分维度设计，仅供参考。评分规则：总分 = 流利度×25% + 发音×20% + 语法×20% + 词汇×15% + 完成度×20%（权重不变）。<b>发音评测方式（本 Demo 能测到的最准做法）：</b>逐句实测三项再加权——浏览器语音识别的识别置信度占 60%（读得越准、识别越稳，分越高）、语速与标准语速的匹配度占 25%、句子完整度占 15%，最后取全场平均；打字练习没有录音，用基线分并注明。音素级逐词评测需要专业发音评测接口，正式版接入后会替换这一项。</p>
+</div></section>
+
+<!-- ============ LEVELS ============ -->
+<section class="view" id="view-levels"><div class="wrap">
+  <h2 class="sec-title" style="margin-top:6px">🪜 等级地图 · Lv1–Lv8</h2>
+  <div class="card" style="padding:20px">
+    <div id="myPosition"></div>
+    <div class="roadmap" id="roadmap"></div>
+    <div style="overflow-x:auto"><table class="lvl-table"><thead><tr><th>等级</th><th>分数段</th><th>能做什么事</th></tr></thead><tbody id="lvlTable"></tbody></table></div>
+  </div>
+  <p class="note">内部练习评级，参考 CEFR 与四级口试评分维度设计，仅供参考。等级越高解锁越难的场景（解锁功能 V1.5 上线，当前为展示）。</p>
+</div></section>
+
+<!-- ============ HISTORY ============ -->
+<section class="view" id="view-history"><div class="wrap">
+  <h2 class="sec-title" style="margin-top:6px">📈 历史记录 · 等级变化</h2>
+  <div class="card" style="padding:16px 20px;margin-bottom:14px" id="historyTotals"></div>
+  <div class="card" style="padding:20px;margin-bottom:14px"><h3 style="margin:0 0 8px;font-size:15px">总分与等级变化曲线</h3><div id="chartBox"></div></div>
+  <div class="card" id="historyList" style="margin-bottom:14px"></div>
+  <div class="card" style="padding:20px">
+    <h3 style="margin:0 0 6px;font-size:15px">📕 错句本 · 太久没复习的排前面</h3>
+    <p style="margin:0 0 10px;color:var(--muted);font-size:13px;line-height:1.7">练完自动收集你说错的句子。每句都标了上次说错的时间，越久没复习的排越前面，先练它。点「跟读正确句」听示范再跟读。</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <select id="mbSceneFilter" onchange="renderMistakeBook()" style="padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface2)"><option value="">全部场景</option></select>
+      <select id="mbDateFilter" onchange="renderMistakeBook()" style="padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface2)"><option value="">全部日期</option><option value="today">今天</option><option value="week">最近 7 天</option></select>
+    </div>
+    <div id="mistakeBook"></div>
+  </div>
+</div></section>
+
+<!-- ============ PLACEMENT ============ -->
+<section class="view" id="view-placement"><div class="wrap">
+  <h2 class="sec-title" style="margin-top:6px">🎯 定级测试 · 1 分钟开口测</h2>
+  <div class="card" style="padding:22px;max-width:720px">
+    <div id="placementBody">
+      <p style="margin:0 0 10px;color:var(--muted);font-size:14.5px;line-height:1.7">不知道自己是 Lv 几？花 1 分钟开口说一说：下面 3 题，第 1 题跟读，后两题自由说。说得越多，定级越准。测完立刻给你初始等级，之后练的场景会按你的等级推荐难度。</p>
+      <div id="placementResult"></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+        <span style="font-size:14px;font-weight:700">自选难度：</span>
+        <select id="placeDiff" style="padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface2)">
+          <option value="easy">简单 · 题目短，刚开口选这个</option>
+          <option value="standard" selected>标准 · 按正常水平定级</option>
+          <option value="hard">挑战 · 要求说更多，定级更严</option>
+        </select>
+      </div>
+      <button class="btn-primary" id="placeStartBtn" style="font-size:16px;padding:12px 26px" onclick="startPlacement()">▶ 开始定级（60 秒）</button>
+      <div id="placementRun" style="display:none">
+        <div style="display:flex;align-items:center;gap:14px;margin:8px 0 14px"><span class="place-timer" id="placeTimer">60</span><span style="color:var(--muted);font-size:13.5px">秒倒计时 · 尽量多说，卡住了就看提示句</span></div>
+        <div class="place-q"><b>1️⃣ 跟读这一句</b><p style="margin:6px 0 0;font-size:16px">I would like a cup of coffee, please.</p><textarea id="pq1" placeholder="点麦克风跟读，或把这句打出来"></textarea></div>
+        <div class="place-q"><b>2️⃣ 介绍一下你的家乡</b><p style="margin:6px 0 0;color:var(--muted);font-size:13.5px">提示：I come from… / It is famous for…</p><textarea id="pq2" placeholder="用英文说 2–3 句"></textarea></div>
+        <div class="place-q"><b>3️⃣ 上周末你做了什么？</b><p style="margin:6px 0 0;color:var(--muted);font-size:13.5px">提示：Last weekend, I… / Then I…</p><textarea id="pq3" placeholder="用英文说 2–3 句"></textarea></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button class="mic" id="placeMicBtn" style="width:64px;height:64px;font-size:26px" onclick="placeMic()">🎤</button>
+          <span style="font-size:12.5px;color:var(--muted)">点麦克风，说话会填进最后点过的输入框；也可以直接打字</span>
+          <button class="btn-primary" onclick="submitPlacement()">完成 · 看我的等级</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="note">内部练习评级，参考 CEFR 与四级口试评分维度设计，仅供参考。定级结果会保存在本设备，下次打开还在。</p>
+</div></section>
+
+<!-- ============ PRICING ============ -->
+<section class="view" id="view-pricing"><div class="wrap">
+  <h2 class="sec-title" style="margin-top:6px">💳 付费版 · 练得更多、更久</h2>
+  <div class="report-grid">
+    <div class="card report-card">
+      <h3 style="margin:0 0 10px;font-size:16px">免费版（现在就能用）</h3>
+      <div class="dim-row"><span>每天练习时长</span><b>10 分钟</b></div>
+      <div class="dim-row"><span>全部场景 + 自由聊天</span><b>✔</b></div>
+      <div class="dim-row"><span>五维报告 + 一错一改</span><b>✔</b></div>
+      <div class="dim-row"><span>定级测试 / 每日任务 / 错句本</span><b>✔</b></div>
+      <div class="dim-row" style="border:0"><span>等级与历史记录</span><b>✔ 保存在本设备</b></div>
+    </div>
+    <div class="card report-card">
+      <h3 style="margin:0 0 10px;font-size:16px">付费版（正式版上线后开通）</h3>
+      <div class="dim-row"><span>每天练习时长</span><b>30 分钟</b></div>
+      <div class="dim-row"><span>发音评测</span><b>音素级逐词评测</b></div>
+      <div class="dim-row"><span>对话</span><b>真大模型实时对话</b></div>
+      <div class="dim-row"><span>数据</span><b>账号云端同步，换设备不丢</b></div>
+      <div class="dim-row" style="border:0"><span>考试场景</span><b>四级口试 / 雅思全真模拟</b></div>
+    </div>
+  </div>
+  <div class="scene-grid" style="margin-top:14px">
+    <div class="card report-card" style="text-align:center"><h3 style="margin:0">月卡</h3><div class="big-score" style="font-size:36px">¥9.9</div><p style="color:var(--muted);font-size:13.5px;margin:4px 0 12px">先试一个月，每天 30 分钟</p><button class="btn-outline" onclick="buyPlan('月卡 9.9 元')">选月卡</button></div>
+    <div class="card report-card" style="text-align:center;border-color:var(--blue)"><h3 style="margin:0">学期卡 · 最划算</h3><div class="big-score" style="font-size:36px">¥29.9</div><p style="color:var(--muted);font-size:13.5px;margin:4px 0 12px">一学期每天 30 分钟，够备考一轮</p><button class="btn-primary" onclick="buyPlan('学期卡 29.9 元')">选学期卡</button></div>
+    <div class="card report-card" style="text-align:center"><h3 style="margin:0">年卡</h3><div class="big-score" style="font-size:36px">¥59.9</div><p style="color:var(--muted);font-size:13.5px;margin:4px 0 12px">全年每天 30 分钟，长期练最省</p><button class="btn-outline" onclick="buyPlan('年卡 59.9 元')">选年卡</button></div>
+  </div>
+  <p class="note">说明：这是 Demo，付费按钮只做演示，不会真的扣钱。正式版才会接入支付、真大模型对话、Azure/讯飞音素级发音评测、云端数据库和防刷机制；本 Demo 的对话为本地规则模拟、发音分为浏览器可测范围内的近似评测、数据只存在你这台设备上。</p>
+</div></section>
+
+<!-- ============ LOGIN ============ -->
+<section class="view" id="view-login"><div class="wrap">
+  <div class="card login-card">
+    <h2 style="margin:0 0 6px">👋 昵称登录</h2>
+    <p style="color:var(--muted);font-size:13.5px;margin:0">MVP 先用昵称就行，不折腾账号系统。昵称会保存在这台设备上，下次打开自动带出来；你的练习历史、等级和定级结果也一样会保存。</p>
+    <input id="nickInput" placeholder="输入你的昵称，例如：Leo" maxlength="16">
+    <button class="btn-primary" style="width:100%" onclick="doLogin()">进入练习</button>
+    <p class="note" id="loginState">当前未登录（不登录也能练，报告里会显示为「访客」）。</p>
+  </div>
+</div></section>
+
+<!-- ============ ONBOARDING（首次打开 · 30 秒新手引导） ============ -->
+<div id="onboard" style="display:none;position:fixed;inset:0;background:rgba(16,24,40,.55);z-index:80;align-items:flex-end;justify-content:center;padding:14px">
+  <div class="card" style="max-width:520px;width:100%;padding:24px;margin-bottom:8px">
+    <p style="margin:0;font-size:12.5px;color:var(--blue);font-weight:700">👋 第一次来？30 秒上手</p>
+    <h3 style="margin:6px 0 8px;font-size:19px" id="obTitle">先别怕，开口说一句试试</h3>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:14.5px;line-height:1.7" id="obText">这里练口语只有一个规则：先开口，错了没关系，纠错都放在练完的报告里。可以照着读这句：</p>
+    <div style="background:var(--blue-soft);border-radius:12px;padding:14px 16px;margin-bottom:12px">
+      <div style="font-size:17px;font-weight:700;color:var(--blue-dark)">Hello, my name is Leo. Nice to meet you.</div>
+      <div style="font-size:16px;color:var(--text);margin-top:4px">你好，我叫 Leo。很高兴认识你。</div>
+      <button class="chip blue" style="margin-top:10px" onclick="obListen()">🔊 先听 AI 慢慢读一遍</button>
+    </div>
+    <div class="input-row" style="margin-bottom:10px">
+      <input id="obInput" placeholder="点麦克风跟读，或打出来也行" onkeydown="if(event.key==='Enter')obSubmit()">
+      <button class="send-btn" onclick="obSubmit()">说好了</button>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <button class="mic" id="obMicBtn" style="width:64px;height:64px;font-size:26px" onclick="obMic()">🎤</button>
+      <span style="font-size:12.5px;color:var(--muted);flex:1;min-width:140px" id="obHint">按一下麦克风，跟读上面这句</span>
+      <button class="btn-ghost" onclick="obSkip()">跳过，自己逛逛</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 换场景确认 ============ -->
+<div id="sceneConfirm" style="display:none;position:fixed;inset:0;background:rgba(16,24,40,.55);z-index:90;align-items:center;justify-content:center;padding:16px">
+  <div class="card" style="max-width:420px;width:100%;padding:24px;text-align:center">
+    <div style="font-size:34px">🔄</div>
+    <h3 style="margin:8px 0 6px;font-size:18px">换场景会清空当前对话，确定吗？</h3>
+    <p style="margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.7">现在这段对话还没生成报告，换过去就没了。要是想留住，先点「结束练习」看报告再换。</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-outline" style="padding:12px 20px" onclick="cancelSceneSwitch()">先不换，继续练</button>
+      <button class="btn-primary" style="padding:12px 20px" onclick="confirmSceneSwitch()">确定换场景</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+/* ================= 评级引擎（规则写死） =================
+   五维 0-100：流利度/发音/语法/词汇/完成度
+   总分 = 流利25% + 发音20% + 语法20% + 词汇15% + 完成20%
+   Lv1 <20 | Lv2 20-34 | Lv3 35-49 | Lv4 50-64 | Lv5 65-74 | Lv6 75-84 | Lv7 85-92 | Lv8 ≥93 */
+const LEVELS=[
+ {lv:1,min:0, name:"破冰开口", can:"能用单词和短句打招呼，说出自己的名字和来自哪里。"},
+ {lv:2,min:20,name:"简单自我介绍", can:"能完成 20 秒自我介绍：名字、家乡、职业或学校。"},
+ {lv:3,min:35,name:"日常应对", can:"能围绕熟悉话题连说几句，完成点餐、问路、买东西等日常任务。"},
+ {lv:4,min:50,name:"完整表达", can:"能完整说满 1 分钟个人陈述，有开头、有细节、有结尾。"},
+ {lv:5,min:65,name:"观点叙述", can:"能叙述一段经历并表达观点，能给出理由和例子。"},
+ {lv:6,min:75,name:"问答自如", can:"能接住问答追问，听不懂会澄清，被追问也能即兴接下去。"},
+ {lv:7,min:85,name:"流利讨论", can:"能流利讨论较抽象的话题，用词丰富，错误很少、不影响理解。"},
+ {lv:8,min:93,name:"自如交流", can:"能像母语者一样自如交流：开玩笑、谈判、辩论都应对得体。"}
+];
+function levelOf(score){ let r=LEVELS[0]; LEVELS.forEach(L=>{ if(score>=L.min) r=L; }); return r; }
+function nextLevelGap(score){ const cur=levelOf(score); const nxt=LEVELS.find(L=>L.lv===cur.lv+1); if(!nxt) return null; return {next:nxt, need:nxt.min-score}; }
+
+const SCENARIOS={
+ intro:{icon:"🙋",title:"自我介绍",en:"Self Introduction",lv:"Lv1–Lv2",minLv:1,diff:"⭐ 简单",mins:"约 3 分钟",desc:"面试、开学、认识新朋友的第一关",goal:"说清名字、家乡和一件事",opening:"Hi! Nice to meet you. Could you introduce yourself?",openingZh:"嗨！很高兴认识你。能介绍一下你自己吗？",steps:[
+  {ai:"Nice to meet you! Where are you from?",zh:"很高兴认识你！你来自哪里？",hints:["I'm from China.","I come from a small city in China.","I'm from Singapore."]},
+  {ai:"Cool! And what do you do — do you work or study?",zh:"很棒！你是工作还是上学呢？",hints:["I work in a company.","I'm a student.","I study English and computers."]},
+  {ai:"Interesting! What do you like to do in your free time?",zh:"有意思！你空闲时喜欢做什么？",hints:["I like playing football.","In my free time, I watch movies.","I enjoy cooking."]},
+  {ai:"Great! Last question — why are you learning English?",zh:"太好了！最后一个问题——你为什么学英语？",hints:["Because I want to travel.","I need English for my job.","Because I love English movies."]},
+  {ai:"That was a full introduction — name, hometown, work and hobbies. Well done!",zh:"这是一份完整的自我介绍了——名字、家乡、工作和爱好都有。做得好！",hints:["Thank you! That was fun.","I feel more confident now.","Let's practice again."]}], vocab:[["introduce","介绍"],["hometown","家乡"],["free time","空闲时间"]]},
+ campus:{icon:"🎒",title:"校园生活",en:"Campus Life",lv:"Lv2–Lv4",minLv:2,diff:"⭐⭐ 中等",mins:"约 4 分钟",desc:"聊课程、社团和食堂，和同学打开话匣子",goal:"聊满课程和课余活动",opening:"Hey! How's school life? What's your favorite class?",openingZh:"嗨！校园生活怎么样？你最喜欢哪门课？",steps:[
+  {ai:"Nice choice! Why do you like that class?",zh:"好选择！你为什么喜欢那门课？",hints:["Because the teacher is funny.","Because it's useful for my future.","I like it because we do projects."]},
+  {ai:"Sounds fun. Do you join any clubs after school?",zh:"听起来不错。你放学后参加社团吗？",hints:["Yes, I'm in the music club.","No, but I want to join the sports club.","I joined the English club."]},
+  {ai:"Cool! And how's the food in the school canteen?",zh:"酷！学校食堂的饭怎么样？",hints:["The food is cheap and tasty.","It's okay, but always crowded.","My favorite is the noodles."]},
+  {ai:"Haha, same everywhere! What do you usually do on weekends?",zh:"哈哈，哪儿都一样！你周末一般做什么？",hints:["I hang out with friends.","I study in the library.","I play basketball on weekends."]},
+  {ai:"Awesome — you talked about classes, clubs, food and weekends. That's real campus talk!",zh:"太棒了——课程、社团、吃饭、周末都聊到了，这就是真正的校园聊天！",hints:["Thank you! I enjoyed it.","That was easier than I thought.","Let's do it again tomorrow."]}], vocab:[["canteen","食堂"],["club","社团"],["library","图书馆"]]},
+ restaurant:{icon:"🍜",title:"旅游点餐",en:"Ordering Food While Traveling",lv:"Lv2–Lv4",minLv:2,diff:"⭐⭐ 中等",mins:"约 4 分钟",desc:"出国旅游点餐、说忌口、买单",goal:"点一份主菜和饮料，说清忌口并买单",opening:"Hi there! Welcome. Would you like to see the menu?",openingZh:"你好！欢迎光临。您想看菜单吗？",steps:[
+  {ai:"Of course. Today's special is grilled salmon. Would you like something to drink first?",zh:"当然。今天的特色是烤三文鱼。您先喝点什么吗？",hints:["Yes, please. A glass of water.","I'd like an orange juice.","What do you recommend?"]},
+  {ai:"Great choice. And for your main course — salmon, steak, or pasta?",zh:"好选择。主菜要三文鱼、牛排还是意面？",hints:["I'll have the salmon, please.","I'd like the steak, medium rare.","I'm allergic to nuts, is the pasta safe?"]},
+  {ai:"Got it. That will be about 15 minutes. Would you like any dessert after?",zh:"好的，大约 15 分钟。之后要甜点吗？",hints:["No, thank you. Just the bill later.","Yes, what desserts do you have?","Maybe later, thank you."]},
+  {ai:"Here's your bill. Would you like to pay by card or cash?",zh:"这是账单。您刷卡还是现金？",hints:["By card, please.","Can I pay by card?","Keep the change, thank you."]},
+  {ai:"Thank you so much! Hope you enjoyed your meal. See you again!",zh:"非常感谢！希望您用餐愉快，下次见！",hints:["The food was delicious, thank you.","I had a great time.","See you next time!"]}], vocab:[["menu","菜单"],["special","特色菜"],["allergic to","对…过敏"],["bill","账单"]]},
+ hotel:{icon:"🏨",title:"酒店入住",en:"Hotel Check-in",lv:"Lv3–Lv5",minLv:3,diff:"⭐⭐ 中等",mins:"约 4 分钟",desc:"办理入住、问早餐和退房时间",goal:"完成入住并确认早餐与退房",opening:"Good evening! Welcome. Do you have a reservation?",openingZh:"晚上好！欢迎光临。您有预订吗？",steps:[
+  {ai:"Great, thank you. May I see your passport, please? And how many nights will you be staying?",zh:"好的，谢谢。请出示护照好吗？您住几晚？",hints:["Here is my passport.","I'll be staying for two nights.","Two nights, please."]},
+  {ai:"Perfect. Your room is on the 8th floor, room 802. Breakfast is from 7 to 10 in the morning. Is there anything else you need?",zh:"太好了。房间在 8 楼 802，早餐 7 点到 10 点。还需要什么吗？",hints:["What time is check-out?","Is Wi-Fi free in the room?","Could I have a quiet room, please?"]},
+  {ai:"Check-out is at 12 noon. If you need a late check-out, just let us know. Enjoy your stay!",zh:"退房是中午 12 点，需要延迟退房告诉我们就行。祝入住愉快！",hints:["Thank you so much.","That sounds perfect, thanks.","I really appreciate your help."]},
+  {ai:"You're welcome! If you need anything — towels, a taxi, or restaurant tips — just call the front desk.",zh:"不客气！需要毛巾、出租车或餐厅推荐，随时打前台电话。",hints:["Got it, thank you.","Could you recommend a nearby restaurant?","Thanks, I will."]},
+  {ai:"Excellent practice! You completed the whole check-in.",zh:"练得太棒了！你完成了整个入住流程。",hints:["Let's try again.","I want to try the restaurant scenario.","Thank you for practicing with me."]}], vocab:[["reservation","预订"],["passport","护照"],["check-out","退房"],["front desk","前台"]]},
+ airport:{icon:"✈️",title:"机场问路",en:"At the Airport",lv:"Lv3–Lv5",minLv:3,diff:"⭐⭐⭐ 挑战",mins:"约 4 分钟",desc:"值机、问登机口、托运行李",goal:"问清登机口、托运和登机时间",opening:"Hello! How can I help you at the airport today?",openingZh:"你好！在机场有什么可以帮您？",steps:[
+  {ai:"Sure. Your gate is B12. Boarding starts at 3:30 PM. Do you have any bags to check in?",zh:"好的。登机口 B12，下午 3:30 登机。有行李要托运吗？",hints:["Yes, one suitcase, please.","Where is gate B12?","No, only hand luggage."]},
+  {ai:"Gate B12 is straight ahead, then turn left. About a 10-minute walk.",zh:"B12 直走再左转，大约走 10 分钟。",hints:["Thank you, that's clear.","Is there a coffee shop nearby?","Got it, thanks a lot."]},
+  {ai:"Yes, there's a café right next to the gate. Anything else?",zh:"有的，登机口旁边就有咖啡店。还有别的需要吗？",hints:["That's all, thank you.","What time does boarding end?","Perfect, thank you."]},
+  {ai:"Boarding ends at 4:00. Have a safe flight!",zh:"登机 4 点结束。祝您飞行平安！",hints:["Thank you so much.","Have a nice day!","I appreciate your help."]},
+  {ai:"Well done! You handled the airport questions like a pro.",zh:"做得好！你像老手一样处理了机场问题。",hints:["That was easier than I thought.","Let's practice again.","Thank you!"]}], vocab:[["gate","登机口"],["boarding","登机"],["luggage","行李"]]},
+ greeting:{icon:"👋",title:"打招呼",en:"Greetings",lv:"Lv1",minLv:1,diff:"⭐ 简单",mins:"约 2 分钟",desc:"最基础的打招呼、问好、告别，新手第一课",goal:"完成打招呼、问好和告别",opening:"Hello! Good morning. How are you today?",openingZh:"你好！早上好。你今天怎么样？",steps:[
+  {ai:"I'm fine, thank you! What's your name?",zh:"我很好，谢谢！你叫什么名字？",hints:["My name is Leo.","I'm Leo, nice to meet you."]},
+  {ai:"Nice to meet you, Leo! Where are you from?",zh:"很高兴认识你，Leo！你来自哪里？",hints:["I'm from China.","I come from Singapore."]},
+  {ai:"Great! Have a nice day!",zh:"太好了！祝你今天愉快！",hints:["Thank you, you too!","See you later!"]},
+  {ai:"Goodbye! See you next time!",zh:"再见！下次见！",hints:["Goodbye! See you!","Bye, thank you!"]}], vocab:[["morning","早上"],["name","名字"],["from","来自"]]},
+ interview:{icon:"💼",title:"观点表达 · 面试",en:"Job Interview & Opinions",lv:"Lv5–Lv7",minLv:5,diff:"⭐⭐⭐ 挑战",mins:"约 5 分钟",desc:"自我陈述、聊优势、接住追问",goal:"1 分钟自我陈述并接住追问",opening:"Welcome! Please introduce yourself in English.",openingZh:"欢迎！请用英文介绍一下你自己。",steps:[
+  {ai:"Thanks! What's your biggest strength?",zh:"谢谢！你最大的优势是什么？",hints:["My strength is communication.","I'm good at learning quickly.","I'm a hard-working person."]},
+  {ai:"Can you give me an example of that?",zh:"你能举个例子吗？",hints:["For example, last year I...","In my last job, I helped...","Once I solved a problem by..."]},
+  {ai:"Interesting. Why do you want this job?",zh:"很有趣。你为什么想要这份工作？",hints:["Because I love this industry.","I want to grow with your company.","This job fits my skills."]},
+  {ai:"Great answer. Do you have any questions for me?",zh:"回答得很好。你有什么问题想问我吗？",hints:["What does a typical day look like?","When will I hear back?","No questions, thank you."]},
+  {ai:"Excellent! You sounded confident and clear. Keep that energy!",zh:"太棒了！你听起来自信又清晰。保持这个状态！",hints:["Thank you for your time.","I really enjoyed this practice.","I'll keep practicing."]}], vocab:[["strength","优势"],["confident","自信的"]]}
+};
+
+/* 在 SCENARIOS 后追加高阶与考试场景（对象已定义完，这里并入） */
+Object.assign(SCENARIOS,{
+ complaint:{icon:"😤",title:"投诉沟通",en:"Making a Complaint",lv:"Lv6–Lv7",minLv:6,diff:"⭐⭐⭐ 挑战",mins:"约 5 分钟",desc:"东西坏了、服务出错，有礼貌地把问题说清、要个说法",goal:"说清问题并提出合理诉求",opening:"Hello, this is customer service. How can I help?",openingZh:"你好，这里是客服。有什么可以帮您？",steps:[
+  {ai:"I'm sorry about that. Could you describe the problem?",zh:"很抱歉。能描述一下问题吗？",hints:["The headphones stopped working yesterday.","It arrived broken, unfortunately."]},
+  {ai:"I understand. Would you like a refund or replacement?",zh:"我理解。您想要退款还是换货？",hints:["I'd like a replacement, please.","A refund would be better."]},
+  {ai:"Of course. We'll send a new one within three days.",zh:"当然可以。我们三天内寄出新的。",hints:["Thank you for your help.","Could you confirm by email?"]},
+  {ai:"Anything else I can do for you today?",zh:"今天还有什么可以帮您的吗？",hints:["That's all, thank you.","No, thanks for solving it."]}], vocab:[["refund","退款"],["replacement","换货"],["broken","坏的"]]},
+ negotiation:{icon:"🤝",title:"谈判协商",en:"Negotiation",lv:"Lv7–Lv8",minLv:7,diff:"⭐⭐⭐ 挑战",mins:"约 5 分钟",desc:"谈价格、谈条件，来回拉锯也能说清立场",goal:"提出条件并达成一致",opening:"Let's talk about the price. What's your offer?",openingZh:"我们谈谈价格吧。你的报价是多少？",steps:[
+  {ai:"That price is a bit high for us, honestly.",zh:"说实话，这个价格对我们有点高。",hints:["Could you give us a better price?","If you lower it, we'll order more."]},
+  {ai:"If you order more, we can offer ten percent off.",zh:"如果你们多订，我们可以打九折。",hints:["That sounds fair to me.","Ten percent works. Deal!"]},
+  {ai:"Great. When would you like delivery?",zh:"很好。你们希望什么时候交货？",hints:["Delivery next Monday is fine.","We need it by Friday."]},
+  {ai:"Perfect, we have a deal. Let's sign today.",zh:"太好了，成交。我们今天就签吧。",hints:["Agreed. Let's sign the contract.","Deal! Pleasure doing business."]}], vocab:[["offer","报价"],["discount","折扣"],["deal","成交"],["contract","合同"]]},
+ cet4:{icon:"📝",title:"四级口试模拟",en:"CET-4 Speaking Mock",lv:"Lv4–Lv6",minLv:4,diff:"⭐⭐⭐ 考试",mins:"约 5 分钟",desc:"按四级口试节奏：自我介绍 + 问答 + 陈述",goal:"完成一段 1 分钟个人陈述",opening:"Welcome to the CET speaking test. Introduce yourself, please.",openingZh:"欢迎来到四级口试。请先自我介绍。",steps:[
+  {ai:"Thank you. Do you think English is important? Why?",zh:"谢谢。你觉得英语重要吗？为什么？",hints:["Yes, because it helps us communicate.","English is useful for jobs and travel."]},
+  {ai:"Now describe a person you admire, one minute.",zh:"现在描述一位你敬佩的人，讲一分钟。",hints:["The person I admire is my teacher.","He taught me to never give up."]},
+  {ai:"Good. Last one: your plan after graduation?",zh:"很好。最后一个：你毕业后的计划？",hints:["After graduation, I want to work.","I plan to study further."]},
+  {ai:"That is the end of the test. Thank you.",zh:"考试到此结束。谢谢你。",hints:["Thank you very much.","Thanks for your time."]}], vocab:[["admire","敬佩"],["graduation","毕业"],["further","进一步"]]},
+ ielts:{icon:"🎓",title:"雅思口语模拟",en:"IELTS Speaking Mock",lv:"Lv6–Lv8",minLv:6,diff:"⭐⭐⭐ 考试",mins:"约 6 分钟",desc:"按雅思 Part 1–3 节奏：日常问答 + 话题卡 + 讨论",goal:"完成话题卡 2 分钟陈述",opening:"Good morning. Let's talk about your hometown first.",openingZh:"早上好。我们先聊聊你的家乡。",steps:[
+  {ai:"What do you like most about your hometown?",zh:"你最喜欢家乡的哪一点？",hints:["I love the food in my hometown.","The people there are very friendly."]},
+  {ai:"Now a topic card: describe a skill you learned.",zh:"现在是话题卡：描述你学会的一项技能。",hints:["I'd like to talk about cooking.","I learned it from my mother."]},
+  {ai:"Interesting. Should schools teach practical skills?",zh:"有意思。学校应该教实用技能吗？",hints:["Yes, practical skills help in daily life.","In my opinion, both are important."]},
+  {ai:"Thank you. That is the end of the test.",zh:"谢谢。考试到此结束。",hints:["Thank you for your time.","It was a pleasure talking."]}], vocab:[["hometown","家乡"],["practical","实用的"],["skill","技能"]]}
+});
+const TARGETS={greeting:{sentences:4,newWords:2},intro:{sentences:5,newWords:3},campus:{sentences:5,newWords:3},restaurant:{sentences:5,newWords:3},hotel:{sentences:5,newWords:3},airport:{sentences:5,newWords:3},cet4:{sentences:6,newWords:4},interview:{sentences:6,newWords:4},complaint:{sentences:5,newWords:3},negotiation:{sentences:5,newWords:4},ielts:{sentences:6,newWords:4}};
+/* ---------- 状态（保存在本设备，下次打开还在） ---------- */
+const STORE_KEY='kouyu_demo_save_v1';
+function todayKey(){ return new Date().toLocaleDateString('zh-CN'); }
+function loadSave(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY))||{}; }catch(e){ return {}; } }
+function persist(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify({userName, history, myBest, placement, quotaDate, quotaSeconds, dailyDate, dailyMinutes, onboarded, streak, lastCheckin, checkedToday, mistakeBook, speechRate})); }catch(e){} }
+const _save=loadSave();
+let userName=_save.userName||"";
+let practiceMode="guided"; /* guided=闯关 | free=自由聊天 */
+let hintsVisible=false;
+let currentHints=[];
+let freeTurns=0;
+let current="intro", stepIdx=0, turns=0;
+let sessionTurns=[]; /* {text, seconds, confidence, grammar, fixed, pron, pauses} */
+let mistakes=[];
+let lastReport=null;
+const DEMO_HISTORY=[
+ {demo:true, ts:Date.now()-4*864e5, date:"示例", scene:"自我介绍", total:28, lv:2, mins:3},
+ {demo:true, ts:Date.now()-3*864e5, date:"示例", scene:"旅游点餐", total:41, lv:3, mins:4},
+ {demo:true, ts:Date.now()-2*864e5, date:"示例", scene:"校园生活", total:47, lv:3, mins:4},
+ {demo:true, ts:Date.now()-1*864e5, date:"示例", scene:"酒店入住", total:56, lv:4, mins:5}
+];
+let history=(_save.history&&_save.history.length)?_save.history:DEMO_HISTORY.slice();
+let myBest=_save.myBest!=null?_save.myBest:56; /* 无存档时用示例最好成绩 */
+let placement=_save.placement||null;
+let quotaDate=_save.quotaDate||todayKey();
+let quotaSeconds=(quotaDate===todayKey()&&_save.quotaSeconds!=null)?_save.quotaSeconds:600;
+if(quotaDate!==todayKey()){ quotaDate=todayKey(); quotaSeconds=600; }
+let dailyDate=_save.dailyDate||todayKey();
+let dailyMinutes=(dailyDate===todayKey())?(_save.dailyMinutes||0):0;
+if(dailyDate!==todayKey()) dailyDate=todayKey();
+let onboarded=!!_save.onboarded;
+let streak=_save.streak||0;
+let lastCheckin=_save.lastCheckin||"";
+let checkedToday=_save.checkedToday===todayKey();
+let mistakeBook=_save.mistakeBook||[];
+let speechRate=_save.speechRate||"normal"; /* 语速由用户自己选：slow / normal / fast，不按等级调 */
+let quotaTimer=null, practiceStartedAt=null, quotaWarned=false;
+let subsOn=true;
+let recognition=null, isRecording=false, recStart=0, lastConfidence=null, fillerCount=0;
+function myLevel(){ return levelOf(myBest); }
+function nextUnlockInfo(score){
+  const cur=levelOf(score); const nxt=LEVELS.find(L=>L.lv===cur.lv+1); if(!nxt) return null;
+  let scenes=Object.values(SCENARIOS).filter(s=>(s.minLv||1)===nxt.lv);
+  if(!scenes.length){ const higher=Object.values(SCENARIOS).filter(s=>(s.minLv||1)>nxt.lv).sort((a,b)=>(a.minLv||1)-(b.minLv||1)); if(higher.length) scenes=[higher[0]]; }
+  return {next:nxt, scenes};
+}
+function nextUnlockText(score){ const info=nextUnlockInfo(score); if(!info) return '已经是最高级，所有场景都能练了 🎉'; if(!info.scenes.length) return '升到 Lv'+info.next.lv+' 后难度会上一个台阶'; return '升到 Lv'+info.next.lv+' 就能解锁新场景：'+info.scenes.map(s=>s.icon+' '+s.title).join('、'); }
+function sessionsNeeded(score){ const gap=nextLevelGap(score); if(!gap) return 0; const real=history.filter(h=>!h.demo); let gain=6; if(real.length>=2){ const d=real[real.length-1].total-real[0].total; const per=d/Math.max(1,real.length-1); if(per>1) gain=Math.min(12,per); } return Math.max(1, Math.ceil(gap.need/gain)); }
+
+const $=id=>document.getElementById(id);
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function nowTime(){return new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
+function showToast(t){const el=$('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2800)}
+function rateValue(){ return speechRate==='slow'?0.72 : speechRate==='fast'?1.18 : 0.95; }
+function setSpeechRate(r){ speechRate=r; document.querySelectorAll('.speed-bar button[data-rate]').forEach(b=>b.classList.toggle('active', b.dataset.rate===r)); persist(); showToast(r==='slow'?'🔊 语速已设为慢速，AI 会慢慢读':r==='fast'?'🔊 语速已设为快速，AI 会读快一点':'🔊 语速已设为正常'); }
+function speak(text){ try{ if(!('speechSynthesis' in window)){ showToast('🔊 这个浏览器不支持语音播放，听不了 AI 朗读。解决办法：换 Chrome 打开，或先看字幕练'); return; } const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rateValue(); u.volume=1; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){ showToast('🔊 语音播放没启动，先检查手机/电脑音量，再点一次喇叭'); } }
+/* 读错的词：重读两遍，第一遍慢，第二遍正常速度 */
+function speakTwice(text){
+  try{
+    if(!('speechSynthesis' in window)){ showToast('🔊 这个浏览器不支持语音播放。解决办法：换 Chrome 打开，或先看字幕练'); return; }
+    speechSynthesis.cancel();
+    const first=new SpeechSynthesisUtterance(text); first.lang='en-US'; first.rate=0.55; first.volume=1;
+    first.onend=()=>{ const second=new SpeechSynthesisUtterance(text); second.lang='en-US'; second.rate=0.95; second.volume=1; speechSynthesis.speak(second); showToast('🔊 第二遍是正常速度，再跟着读一遍'); };
+    speechSynthesis.speak(first); showToast('🔊 第一遍慢速听清楚，第二遍正常速度跟上');
+  }catch(e){ speak(text); }
+}
+/* 读提示专用：读慢一点（0.7 倍速），读完停 1 秒，再提醒用户跟读 */
+function speakHintSlow(text, doneText){
+  try{
+    const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=0.7;
+    speechSynthesis.cancel();
+    u.onend=()=>{ setTimeout(()=>{ showToast(doneText||'🎤 听完了？停了一秒，现在轮到你跟读了'); const mh=$('micHint'); if(mh) mh.textContent='🎤 现在跟着读一遍，读完点麦克风或直接说'; },1000); };
+    speechSynthesis.speak(u);
+  }catch(e){ setTimeout(()=>showToast('🎤 现在轮到你跟读了'),1000); }
+}
+
+/* ---------- 导航 ---------- */
+function go(view){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  $('view-'+view).classList.add('active');
+  document.querySelectorAll('#mainNav button[data-view]').forEach(b=>b.classList.toggle('active', b.dataset.view===view));
+  if(view==='report') renderReport();
+  if(view==='levels') renderLevels();
+  if(view==='history') renderHistory();
+  window.scrollTo({top:0});
+}
+function doLogin(){
+  const n=$('nickInput').value.trim();
+  if(!n){ showToast('先填一个昵称吧'); return; }
+  userName=n; $('userBtn').textContent='👤 '+n; $('loginState').textContent='已登录为「'+n+'」（已保存在本设备，下次打开自动带出来）。练完的报告会记在你的名下。';
+  persist(); showToast('欢迎，'+n+'！开始练吧'); go('practice');
+}
+
+/* ---------- 首页渲染 ---------- */
+function sceneLocked(v){ return (v.minLv||1) > myLevel().lv + 1; }
+function renderHome(){
+  const entries=Object.entries(SCENARIOS).sort((a,b)=>(a[1].minLv||1)-(b[1].minLv||1));
+  $('homeScenes').innerHTML=entries.map(([k,v])=>{ const locked=sceneLocked(v); const t=TARGETS[k]||{sentences:5,newWords:3}; return `<button class="card scene-card" onclick="startScenario('${k}')" ${locked?'style="opacity:.75"':''}><div class="ico">${locked?'🔒':v.icon}</div><h4>${v.title} · ${v.lv}</h4><p>${v.desc}</p><span class="tag">${v.diff||''}</span><span class="tag gray">${v.mins}</span><span class="tag gray">目标：说满 ${t.sentences} 句 · 用到 ${t.newWords} 个新词</span>${locked?`<p style="color:var(--amber);font-weight:700;margin-top:6px">适合 Lv${v.minLv} 以后，你现在 Lv${myLevel().lv}，先练前面的或做定级测试</p>`:''}</button>`; }).join('');
+  $('homeLevels').innerHTML=LEVELS.map(L=>`<div class="card lvl-mini"><b>Lv${L.lv} · ${L.name}</b><p>${L.can}</p></div>`).join('');
+  renderDaily();
+}
+function startScenario(k){ switchScenario(k, true); }
+
+/* ---------- 练习 ---------- */
+function renderScenarioList(){
+  const entries=Object.entries(SCENARIOS).sort((a,b)=>(a[1].minLv||1)-(b[1].minLv||1));
+  $('scenarioList').innerHTML=entries.map(([k,v])=>{ const locked=sceneLocked(v); return `<button class="scenario ${k===current?'active':''}" onclick="switchScenario('${k}')"><span class="ico">${locked?'🔒':v.icon}</span><span><b>${v.title}</b><span>${v.desc}</span><span style="color:var(--blue);font-weight:700">${v.lv} · ${v.diff||''} · ${v.mins}${locked?' · 需 Lv'+v.minLv:''}</span></span></button>`; }).join('');
+  const s=SCENARIOS[current];
+  $('chatTitle').textContent='对话 · '+s.title;
+  $('sceneTag').textContent=s.icon+' '+s.en+' · '+s.lv;
+  const t=TARGETS[current]||{sentences:5,newWords:3};
+  const gb=$('sceneGoal'); if(gb) gb.innerHTML='🎯 本场景目标：<b>说满 '+t.sentences+' 句</b>，<b>用到 '+t.newWords+' 个新词</b>（'+s.goal+'）。练完报告里会告诉你过没过关。';
+}
+function addAI(text,zh){
+  const wrap=document.createElement('div'); wrap.className='msg-row ai';
+  wrap.innerHTML=`<div class="avatar ai">🤖</div><div><div class="bubble"><div>${escapeHtml(text)}</div><div class="zh">${escapeHtml(zh||'')}</div></div><div class="msg-actions"><button class="chip" onclick="toggleZh(this)">🌐 中文字幕</button><button class="chip" onclick="speak(decodeURIComponent('${encodeURIComponent(text)}'))">🔊 再听一遍</button></div><div class="time">${nowTime()}</div></div>`;
+  $('messages').appendChild(wrap); $('messages').scrollTop=$('messages').scrollHeight;
+}
+function addUser(text){
+  const wrap=document.createElement('div'); wrap.className='msg-row user';
+  wrap.innerHTML=`<div class="avatar me">👤</div><div><div class="bubble">${escapeHtml(text)}</div><div class="time">${nowTime()}</div></div>`;
+  $('messages').appendChild(wrap); $('messages').scrollTop=$('messages').scrollHeight;
+}
+function toggleZh(btn){ btn.closest('.msg-row').querySelector('.bubble').classList.toggle('show-zh'); }
+function toggleSubs(){ subsOn=!subsOn; $('subToggle').textContent='字幕：'+(subsOn?'开':'关'); document.querySelector('.chat-panel').classList.toggle('subtitles-off',!subsOn); if(subsOn){ document.querySelectorAll('.bubble .zh').forEach(z=>{}); } showToast(subsOn?'字幕已开：点消息下「中文字幕」看翻译':'字幕已关，挑战一下全英文'); }
+/* 每条提示的中文翻译：点提示先听 AI 读一遍，再跟着读 */
+const HINT_ZH={
+"I'm from China.":"我来自中国。","I come from a small city in China.":"我来自中国的一个小城市。","I'm from Singapore.":"我来自新加坡。","I work in a company.":"我在一家公司工作。","I'm a student.":"我是一名学生。","I study English and computers.":"我学英语和计算机。","I like playing football.":"我喜欢踢足球。","In my free time, I watch movies.":"空闲时，我看电影。","I enjoy cooking.":"我喜欢做饭。","Because I want to travel.":"因为我想去旅行。","I need English for my job.":"我的工作需要用到英语。","Because I love English movies.":"因为我喜欢英文电影。","Thank you! That was fun.":"谢谢！刚才很开心。","I feel more confident now.":"我现在感觉更有自信了。","Let's practice again.":"我们再练一次吧。",
+"Because the teacher is funny.":"因为老师很幽默。","Because it's useful for my future.":"因为它对我的未来很有用。","I like it because we do projects.":"我喜欢它，因为我们会做项目。","Yes, I'm in the music club.":"是的，我在音乐社团。","No, but I want to join the sports club.":"还没有，但我想加入体育社团。","I joined the English club.":"我加入了英语社团。","The food is cheap and tasty.":"饭菜便宜又好吃。","It's okay, but always crowded.":"还可以，但总是很挤。","My favorite is the noodles.":"我最喜欢的是面条。","I hang out with friends.":"我和朋友一起出去玩。","I study in the library.":"我在图书馆学习。","I play basketball on weekends.":"我周末打篮球。","Thank you! I enjoyed it.":"谢谢！我很享受这次练习。","That was easier than I thought.":"这比我想的要简单。","Let's do it again tomorrow.":"我们明天再来一次吧。",
+"Yes, please. A glass of water.":"好的，请给我一杯水。","I'd like an orange juice.":"我想要一杯橙汁。","What do you recommend?":"你有什么推荐的吗？","I'll have the salmon, please.":"我要三文鱼，谢谢。","I'd like the steak, medium rare.":"我要牛排，三分熟。","I'm allergic to nuts, is the pasta safe?":"我对坚果过敏，意面安全吗？","No, thank you. Just the bill later.":"不用了，谢谢。等会儿给我账单就行。","Yes, what desserts do you have?":"好的，你们有什么甜点？","Maybe later, thank you.":"也许等会儿吧，谢谢。","By card, please.":"刷卡，谢谢。","Can I pay by card?":"我可以刷卡吗？","Keep the change, thank you.":"不用找零了，谢谢。","The food was delicious, thank you.":"菜很好吃，谢谢。","I had a great time.":"我过得很愉快。","See you next time!":"下次见！",
+"Here is my passport.":"这是我的护照。","I'll be staying for two nights.":"我会住两晚。","Two nights, please.":"两晚，谢谢。","What time is check-out?":"退房时间是几点？","Is Wi-Fi free in the room?":"房间里的 Wi-Fi 免费吗？","Could I have a quiet room, please?":"可以给我一间安静的房间吗？","Thank you so much.":"太谢谢你啦。","That sounds perfect, thanks.":"听起来太棒了，谢谢！","I really appreciate your help.":"多亏你帮忙，太感谢了！","Got it, thank you.":"懂了，谢谢！","Could you recommend a nearby restaurant?":"你能推荐一家附近的餐厅吗？","Thanks, I will.":"谢谢，我会的。","Let's try again.":"再试一次吧。","Try again.":"再试一次","Try speaking in full sentences, a little slower.":"试着说完整的句子，稍微慢一点点。","I want to try the restaurant scenario.":"我想试试点餐场景。","Thank you for practicing with me.":"谢谢你陪我练习。",
+"Yes, one suitcase, please.":"好的，一个行李箱。","Where is gate B12?":"B12 登机口在哪里？","No, only hand luggage.":"没有，只有手提行李。","Thank you, that's clear.":"谢谢，你说得特别清楚。","Is there a coffee shop nearby?":"附近有咖啡店吗？","Got it, thanks a lot.":"懂了，太谢谢你了！","That's all, thank you.":"就这些，谢谢。","What time does boarding end?":"登机什么时候结束？","Perfect, thank you.":"太棒了，谢谢！","Have a nice day!":"你也过个开心的一天！","I appreciate your help.":"多亏你帮忙，谢谢啦。","Thank you!":"谢谢啦！",
+"My strength is communication.":"我的优势是沟通能力。","I'm good at learning quickly.":"我学东西很快。","I'm a hard-working person.":"我是一个努力的人。","For example, last year I...":"比如，去年我……","In my last job, I helped...":"在上一份工作中，我帮忙……","Once I solved a problem by...":"有一次我通过……解决了一个问题。","Because I love this industry.":"因为我热爱这个行业。","I want to grow with your company.":"我想和贵公司一起成长。","This job fits my skills.":"这份工作很适合我的技能。","What does a typical day look like?":"典型的一天工作是什么样的？","When will I hear back?":"我什么时候能收到回复？","No questions, thank you.":"我没有问题了，谢谢。","Thank you for your time.":"谢谢你抽时间陪我练。","I really enjoyed this practice.":"我很享受这次练习。","I'll keep practicing.":"我会继续练习的。",
+"My name is Leo. I'm from China.":"我叫 Leo，我来自中国。","Hello, my name is Leo, nice to meet you.":"你好，我叫 Leo，很高兴认识你。","My favorite class is English.":"我最喜欢的课是英语。","I like English class the most.":"我最喜欢英语课。","Yes, please. Can I see the menu?":"好的，我可以看一下菜单吗？","Yes, please.":"好的，谢谢。","I have a reservation under the name Leo.":"我有一个用 Leo 名字预订的房间。","Hi, I'd like to check in, please.":"你好，我想办理入住。","Hi, where is my gate, please?":"你好，请问我的登机口在哪里？","Can you help me check in?":"你能帮我办理值机吗？","Hello, I'm Leo, nice to meet you.":"你好，我是 Leo，很高兴认识你。",
+"I watched a movie last night.":"我昨晚看了一部电影。","I want to talk about travel.":"我想聊聊旅行。","Today I am very tired.":"我今天很累。","Can we talk about food?":"我们可以聊聊美食吗？","I had a busy day today.":"我今天过得很忙。","My favorite food is noodles.":"我最喜欢的食物是面条。"};
+const FREE_HINTS=["I watched a movie last night.","I want to talk about travel.","Today I am very tired.","Can we talk about food?","I had a busy day today.","My favorite food is noodles."];
+function hintZh(h){ return HINT_ZH[h]||""; }
+function setHints(list){ currentHints=list||[]; hintsVisible=false; renderHints(); }
+function renderHints(){
+  const box=$('suggestions'); if(!box) return;
+  if(!currentHints.length){ box.innerHTML=''; return; }
+  if(!hintsVisible){
+    box.innerHTML=`<button class="hint-toggle" onclick="toggleHints()"><span>💡 需要提示吗？</span><small>点开看可以怎么说 · 每条都有中文翻译</small></button>`;
+    return;
+  }
+  const cards=currentHints.map((h,i)=>`<button class="hint-card" onclick="onHintClickByIndex(${i})"><span class="spk">🔊</span><span style="flex:1;min-width:0"><span class="en">${escapeHtml(h)}</span>${hintZh(h)?`<span class="zh">${escapeHtml(hintZh(h))}</span>`:''}</span></button>`).join('');
+  box.innerHTML=`<button class="hint-toggle" onclick="toggleHints()"><span>💡 提示已打开</span><small>点任意一条，先听 AI 读一遍，再跟着读 · 点这里收起</small></button><div class="hint-list">${cards}</div><p class="hint-note">点提示 = AI 先读一遍，同时帮你填到输入框，你听完跟着说出来就行。</p>`;
+}
+function toggleHints(){ hintsVisible=!hintsVisible; renderHints(); if(hintsVisible) showToast('挑一句，点一下先听 AI 读，再跟着读'); }
+function onHintClick(t, el){ if(el){ el.classList.remove('hint-picked'); void el.offsetWidth; el.classList.add('hint-picked'); const spk=el.querySelector('.spk'); if(spk) spk.textContent='✅'; setTimeout(()=>{ if(spk) spk.textContent='🔊'; },900); } speakHintSlow(t); fillInput(t); showToast('🔊 点到了！AI 慢慢读给你听，读完停 1 秒，你再跟读'); }
+function onHintClickByIndex(i){ const t=currentHints[i]; if(!t) return; const cards=document.querySelectorAll('.hint-card'); onHintClick(t, cards[i]||null); }
+function fillInput(t){ $('textInput').value=t; $('textInput').focus(); }
+function helpMe(){
+  const hb=$('helpBtn'); if(hb){ hb.style.transform='scale(.94)'; setTimeout(()=>{ hb.style.transform=''; },160); }
+  if(practiceMode==='free'){ currentHints=FREE_HINTS; hintsVisible=true; renderHints(); showToast('💡 没思路时，挑一句开头，点一下先听再跟读'); $('suggestions').scrollIntoView({behavior:'smooth',block:'nearest'}); return; }
+  const s=SCENARIOS[current];
+  const step=s.steps[Math.min(Math.max(stepIdx-1,0), s.steps.length-1)];
+  const hints = turns===0 ? FIRST_HINTS[current] : step.hints;
+  currentHints=hints; hintsVisible=true; renderHints();
+  showToast('💡 帮帮我：挑一句，点一下先听 AI 读，再跟着读');
+  $('suggestions').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+const FIRST_HINTS={intro:["My name is Leo. I'm from China.","Hello, my name is Leo, nice to meet you."],campus:["My favorite class is English.","I like English class the most."],restaurant:["Yes, please. Can I see the menu?","Yes, please."],hotel:["I have a reservation under the name Leo.","Hi, I'd like to check in, please."],airport:["Hi, where is my gate, please?","Can you help me check in?"],interview:["My name is Leo. I'm from China.","Hello, I'm Leo, nice to meet you."]};
+function updateProgress(){ const total=SCENARIOS[current].steps.length+1; $('progressBar').style.width=Math.min(100,Math.round(turns/total*100))+'%'; $('progressText').textContent=Math.min(turns,total)+' / '+total+' 轮'; }
+let pendingScene=null, pendingGoPractice=false;
+function switchScenario(key, fromHome){
+  if(sceneLocked(SCENARIOS[key])){ showToast('🔒 这个场景适合 Lv'+SCENARIOS[key].minLv+' 以后，你现在是 Lv'+myLevel().lv+'。先练低难度的，或做一次定级测试看看真实水平'); return; }
+  if(key===current){ if(fromHome) go('practice'); return; }
+  if(key!==current && (turns>0||sessionTurns.length>0)){ pendingScene=key; pendingGoPractice=!!fromHome; $('sceneConfirm').style.display='flex'; return; }
+  doSwitchScenario(key); if(fromHome) go('practice');
+}
+function confirmSceneSwitch(){ const k=pendingScene; const goPrac=pendingGoPractice; pendingScene=null; pendingGoPractice=false; $('sceneConfirm').style.display='none'; if(k) doSwitchScenario(k); if(goPrac) go('practice'); }
+function cancelSceneSwitch(){ pendingScene=null; pendingGoPractice=false; $('sceneConfirm').style.display='none'; showToast('好，继续练当前场景，对话还在'); }
+function doSwitchScenario(key){ if(practiceMode!=='guided'){ practiceMode='guided'; $('modeGuidedBtn').classList.add('active'); $('modeFreeBtn').classList.remove('active'); $('guidedSidebar').style.display=''; $('freeSidebar').style.display='none'; $('modeDesc').textContent='闯关模式：选一个场景，一步一步练完，结束生成五维报告。'; $('endBtn').textContent='结束练习 → 看报告'; $('helpBtn').textContent='💡 帮帮我'; $('textInput').placeholder='不方便开口？打字练也行，例如：I have a reservation under Leo.'; } current=key; resetChat(); showToast('已切换到：'+SCENARIOS[key].title); }
+function resetChat(){
+  stepIdx=0; turns=0; sessionTurns=[]; fillerCount=0; practiceStartedAt=Date.now();
+  renderScenarioList(); $('messages').innerHTML='';
+  const s=SCENARIOS[current]; addAI(s.opening, s.openingZh); setHints(FIRST_HINTS[current]); updateProgress();
+}
+
+/* ---------- 单句分析（练中不展示，练后汇总） ---------- */
+const FIXES=[
+ [/\bi am go to\b/gi,"I am going to","「go to」前面少了 going：想说打算做某事，要用 am going to。"],
+ [/\bi is\b/gi,"I am","主语是 I 时要用 am，不能用 is。"],
+ [/\bi has\b/gi,"I have","主语是 I 时要用 have，不能用 has。"],
+ [/\bhe don't\b/gi,"he doesn't","he / she 后面要用 doesn't，不能用 don't。"],
+ [/\bwant check in\b/gi,"would like to check in","正式场合用 I'd like to… 比 I want… 更礼貌。"],
+ [/\bi want\b/gi,"I'd like","正式场合用 I'd like 比 I want 更礼貌、更自然。"],
+ [/\bmy name is call\b/gi,"my name is","my name is 后面直接加名字，不用再加 call。"],
+ [/\bvery much like\b/gi,"like very much","like 的位置不对，程度词放在动词短语后面更自然。"]
+];
+function analyze(text){
+  let corrected=text.trim(); let notes=[];
+  FIXES.forEach(([re,rep,note])=>{ if(re.test(corrected)){ corrected=corrected.replace(re,rep); if(!notes.find(n=>n.note===note)) notes.push({note, fixed:corrected}); } });
+  if(corrected[0]&&corrected[0]>='a'&&corrected[0]<='z') corrected=corrected[0].toUpperCase()+corrected.slice(1);
+  if(!/[.!?]$/.test(corrected)) corrected+='.';
+  corrected=corrected.replace(/\bi\b/g,'I');
+  const isPerfect = notes.length===0;
+  const grammar = isPerfect?95:Math.max(60,92-notes.length*10);
+  return {original:text, corrected, notes, grammar, isPerfect};
+}
+/* ---------- 更像真人的 AI 回话：贴着用户上一句追问，不跳话题，每句 ≤15 词 ---------- */
+const STOPW=new Set("i you he she it we they am is are was were do does did a an the to of in on at for with and or but my your me him her us them this that have has had want like go going can could will would should im ive youre dont cant really very just so is it its".split(" "));
+function contentWord(text){ const ws=String(text).toLowerCase().replace(/[^a-z' ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!STOPW.has(w)); return ws.length?ws[ws.length-1]:null; }
+function cap15(s){ const w=s.split(/\s+/).filter(Boolean); return w.length>15? w.slice(0,15).join(' ') : s; }
+const SHORT_Q={
+ intro:[["Where are you from?","你来自哪里？"],["Do you work, or do you study?","你工作还是上学？"],["What do you enjoy in free time?","空闲时你喜欢做什么？"],["Why are you learning English?","你为什么学英语？"],["Anything else about yourself?","还有什么想介绍自己的吗？"]],
+ campus:[["Why do you like that class?","你为什么喜欢那门课？"],["Do you join any school clubs?","你参加学校社团吗？"],["How is the food in the canteen?","食堂的饭怎么样？"],["What do you do on weekends?","你周末一般做什么？"],["Anything else about campus life?","校园生活还有什么想聊的吗？"]],
+ restaurant:[["Would you like something to drink first?","先喝点什么吗？"],["Salmon, steak, or pasta for main?","主菜要三文鱼、牛排还是意面？"],["Would you like any dessert after?","之后要甜点吗？"],["Pay by card, or by cash?","刷卡还是现金？"],["How was your meal today?","今天这顿饭吃得怎么样？"]],
+ hotel:[["May I see your passport, please?","请出示一下护照好吗？"],["How many nights will you stay?","你住几晚？"],["Breakfast is seven to ten. Anything else?","早餐 7 点到 10 点。还需要什么吗？"],["What time would you like check-out?","你想几点退房？"],["Anything else I can help with?","还有什么需要帮忙的吗？"]],
+ airport:[["Do you have bags to check in?","有行李要托运吗？"],["Your gate is B12. Anything else?","你的登机口是 B12。还有别的需要吗？"],["Would you like a window seat?","你想要靠窗座位吗？"],["Boarding starts at three thirty. Okay?","3 点半开始登机，可以吗？"],["Anything else before your flight?","登机前还有什么需要吗？"]],
+ interview:[["What is your biggest strength?","你最大的优势是什么？"],["Can you give me an example?","能举个例子吗？"],["Why do you want this job?","你为什么想要这份工作？"],["Do you have questions for me?","你有什么问题想问我吗？"],["Anything else about your experience?","你的经历还有什么想补充的吗？"]]
+};
+const SCENE_KEYS={intro:["name","from","china","work","study","student","hobby","travel","job","school","singapore","city"],campus:["class","school","teacher","club","canteen","food","library","weekend","study","student","music","sport"],restaurant:["menu","water","juice","salmon","steak","pasta","food","eat","drink","bill","card","cash","dessert","allergic"],hotel:["reservation","passport","night","room","breakfast","check","wifi","stay","book"],airport:["gate","bag","suitcase","luggage","flight","boarding","seat","check","coffee"],interview:["job","work","strength","example","company","experience","skill","team"]};
+function aiGuidedReply(userText){
+  const qs=SHORT_Q[current]||[["Tell me more, please.","再多说一点吧。"]];
+  const pair=qs[Math.min(stepIdx,qs.length-1)];
+  const w=contentWord(userText);
+  const low=userText.toLowerCase();
+  const onTopic=(SCENE_KEYS[current]||[]).some(k=>low.includes(k))||turns<=1;
+  if(!onTopic&&w) return {en:cap15("Interesting — "+w+" sounds fun! Back to our topic: "+pair[0]), zh:"有意思，你聊到别的了也没关系，先接住你。回到这个场景，AI 问你："+pair[1]};
+  if(w) return {en:cap15("Nice, you mentioned "+w+"! "+pair[0]), zh:"很好，你提到了重点词，AI 贴着你刚说的继续问："+pair[1]};
+  return {en:cap15("Good try! "+pair[0]), zh:"说得不错！AI 接着问你："+pair[1]};
+}
+/* ---------- 逐句发音实测：置信度 60% + 语速匹配 25% + 句子完整度 15% ---------- */
+function pronForTurn(text, seconds, conf){
+  const words=text.split(/\s+/).filter(Boolean).length;
+  const wpmT=seconds>0? words/(seconds/60) : 110;
+  const rateScore=(wpmT>=70&&wpmT<=170)?100:Math.max(30, Math.round(100-Math.min(70, Math.abs(wpmT-120)*0.9)));
+  const completeScore=words>=4?100:(words===3?85:(words===2?65:45));
+  const confScore=conf!=null? Math.round(conf*100) : 74;
+  return Math.round(Math.min(97, Math.max(35, confScore*0.6+rateScore*0.25+completeScore*0.15)));
+}
+function pauseEstimate(text, seconds){ const words=text.split(/\s+/).filter(Boolean).length; return Math.max(0, Math.round((seconds-words*0.42)/1.1)); }
+function cleanTranscript(t){
+  let fillers=0;
+  let out=String(t).replace(/(嗯+|啊+|呃+|额+)/g,()=>{fillers++;return ' ';});
+  out=out.replace(/\b(um+|uh+|er+|erm+|hmm+)\b/gi,()=>{fillers++;return ' ';});
+  fillerCount+=fillers;
+  out=out.replace(/\s+/g,' ').trim();
+  return out;
+}
+
+/* ---------- 自由聊天 ---------- */
+const FREE_REPLIES=[
+ {k:["movie","film"],ai:"Oh, nice! What movie did you watch? Did you like it?",zh:"哦，不错！你看了什么电影？喜欢吗？"},
+ {k:["travel","trip","singapore","beijing","city"],ai:"Travel is a great topic! Where do you want to go next, and why?",zh:"旅行是个好话题！你下次想去哪里？为什么？"},
+ {k:["food","eat","noodle","rice","hungry"],ai:"Yummy! What food do you like most? Can you describe it in English?",zh:"听起来很好吃！你最喜欢什么食物？能用英语描述一下吗？"},
+ {k:["tired","busy","work","job"],ai:"Sounds like a long day. What was the busiest part of your day?",zh:"听起来今天很漫长。你今天最忙的是哪一部分？"},
+ {k:["music","song","sing"],ai:"Cool! What kind of music do you like? Who is your favorite singer?",zh:"很酷！你喜欢什么类型的音乐？最喜欢的歌手是谁？"},
+ {k:["sport","football","basketball","run"],ai:"Great! How often do you play sports? Do you play with friends?",zh:"太好了！你多久运动一次？和朋友一起吗？"},
+ {k:["hello","hi","hey"],ai:"Hello! Great to chat with you. How is your day going so far?",zh:"你好！很高兴和你聊天。你今天过得怎么样？"},
+ {k:["happy","good","great","fun"],ai:"That's wonderful to hear! What made you happy today?",zh:"听你这么说太好了！今天什么事让你开心？"},
+ {k:["sad","bored","bad"],ai:"I'm sorry to hear that. Do you want to talk about what happened?",zh:"听你这么说我很难过。你想聊聊发生了什么吗？"}
+];
+const FREE_FALLBACKS=[
+ {ai:"Interesting! Tell me more — can you say a little more about that?",zh:"有意思！再多说一点吧——能再详细说说吗？"},
+ {ai:"I see! And what do you think about it?",zh:"我明白了！你对这件事怎么看？"},
+ {ai:"Good try! Keep going — what happened next?",zh:"说得不错！继续吧——后来发生了什么？"},
+ {ai:"Nice! Can you give me an example?",zh:"很好！你能举个例子吗？"},
+ {ai:"That sounds fun! Who was with you?",zh:"听起来很有趣！当时谁和你在一起？"}
+];
+/* 新场景的追问 / 关键词 / 首轮提示 / 翻译（在原表定义之后合并） */
+Object.assign(SHORT_Q,{
+ greeting:[["What's your name, please?","请问你叫什么名字？"],["Where are you from?","你来自哪里？"],["How is your day going?","你今天过得怎么样？"],["See you later, okay?","回头见，好吗？"]],
+ complaint:[["Could you describe the problem, please?","能描述一下问题吗？"],["Refund, or replacement — which suits you?","退款还是换货，哪个更合适？"],["Can we solve it within three days?","我们三天内解决，可以吗？"],["Anything else I can do?","还有什么可以帮您的吗？"]],
+ negotiation:[["What price works for your side?","什么价格对你们合适？"],["Could you offer ten percent off?","能给九折吗？"],["When would delivery work best?","什么时候交货最好？"],["Shall we sign the deal today?","我们今天签约好吗？"]],
+ cet4:[["Is English important for students? Why?","英语对学生重要吗？为什么？"],["Describe someone you admire, please.","请描述一位你敬佩的人。"],["What is your plan after graduation?","你毕业后的计划是什么？"],["Anything else to add?","还有什么要补充的吗？"]],
+ ielts:[["What do you like about your hometown?","你喜欢家乡的哪一点？"],["Describe a skill you learned recently.","描述一项你最近学会的技能。"],["Should schools teach practical skills?","学校应该教实用技能吗？"],["Any final thoughts on this topic?","对这个话题还有什么想法吗？"]]
+});
+Object.assign(SCENE_KEYS,{greeting:["hello","morning","name","from","fine","thank","day"],complaint:["problem","broken","refund","replacement","wrong","sorry","order"],negotiation:["price","offer","discount","percent","delivery","deal","contract","order"],cet4:["english","important","admire","teacher","plan","graduation","study"],ielts:["hometown","skill","learned","school","practical","cook"]});
+Object.assign(FIRST_HINTS,{greeting:["I'm fine, thank you.","Hello, my name is Leo."],complaint:["The headphones stopped working yesterday.","It arrived broken, unfortunately."],negotiation:["Could you give us a better price?","Our budget is a bit lower."],cet4:["My name is Leo. I'm from China.","Hello, I'm Leo, a college student."],ielts:["My hometown is a small city in China.","It's famous for its delicious food."]});
+Object.assign(HINT_ZH,{"I'm fine, thank you.":"我很好，谢谢。","It arrived broken, unfortunately.":"很不幸，它到的时候是坏的。","The headphones stopped working yesterday.":"耳机昨天坏了，不能用了。","I'd like a replacement, please.":"我想换一个，谢谢。","A refund would be better.":"退款更好。","Thank you for your help.":"谢谢你帮忙啦。","Could you confirm by email?":"能用邮件确认一下吗？","That's all, thank you.":"就这些啦，谢谢。","No, thanks for solving it.":"不用啦，谢谢你帮我搞定。","Could you give us a better price?":"能给我们一个更好的价格吗？","If you lower it, we'll order more.":"如果降价，我们会多订一些。","That sounds fair to me.":"听起来挺公平的，就这么定吧。","Ten percent works. Deal!":"九折行，就这么定了！","Delivery next Monday is fine.":"下周一交货可以。","We need it by Friday.":"我们周五之前需要。","Agreed. Let's sign the contract.":"好，就这么定了，签合同吧。","Deal! Pleasure doing business.":"成交！跟你合作真愉快。","Our budget is a bit lower.":"我们的预算稍微低一点。","Yes, because it helps us communicate.":"是的，因为它帮助我们交流。","English is useful for jobs and travel.":"英语对工作和旅行都很有用。","The person I admire is my teacher.":"我敬佩的人是我的老师。","He taught me to never give up.":"他教会我永不放弃。","After graduation, I want to work.":"毕业后，我想工作。","I plan to study further.":"我打算继续深造。","I love the food in my hometown.":"我爱家乡的美食。","The people there are very friendly.":"那里的人很友好。","I'd like to talk about cooking.":"我想聊聊做饭。","I learned it from my mother.":"这是我跟妈妈学的。","Yes, practical skills help in daily life.":"是的，实用技能对日常生活有帮助。","In my opinion, both are important.":"在我看来，两者都重要。","It was a pleasure talking.":"跟你聊天真开心。","My hometown is a small city in China.":"我的家乡是中国的一个小城市。","It's famous for its delicious food.":"它以美食闻名。","Hello, I'm Leo, a college student.":"你好，我是 Leo，一名大学生。"});
+function switchMode(mode){
+  practiceMode=mode;
+  $('modeGuidedBtn').classList.toggle('active', mode==='guided');
+  $('modeFreeBtn').classList.toggle('active', mode==='free');
+  $('guidedSidebar').style.display = mode==='guided' ? '' : 'none';
+  $('freeSidebar').style.display = mode==='free' ? '' : 'none';
+  if(mode==='free'){
+    $('modeDesc').textContent='自由聊天：想聊什么就聊什么，没有步骤、没有闯关进度，AI 陪你一直聊下去。';
+    $('endBtn').textContent='结束聊天';
+    $('helpBtn').textContent='💡 没思路？看看开头';
+    $('textInput').placeholder='想聊什么就打什么，例如：I watched a movie last night.';
+    startFreeChat();
+  } else {
+    $('modeDesc').textContent='闯关模式：选一个场景，一步一步练完，结束生成五维报告。';
+    $('endBtn').textContent='结束练习 → 看报告';
+    $('helpBtn').textContent='💡 帮帮我';
+    $('textInput').placeholder='不方便开口？打字练也行，例如：I have a reservation under Leo.';
+    resetChat();
+  }
+}
+function startFreeChat(){
+  freeTurns=0; $('messages').innerHTML='';
+  $('chatTitle').textContent='自由聊天 · 想聊什么都可以';
+  $('sceneTag').textContent='💬 Free Chat · 自由聊天';
+  addAI("Hi! Let's chat about anything you like. What sounds fun today?","嗨！想聊什么都可以。你今天想聊点什么有意思的？");
+  setHints(FREE_HINTS);
+}
+function handleFreeUser(text, seconds, confidence){
+  addUser(text);
+  const a=analyze(text);
+  const secs=seconds||Math.max(2, text.split(/\s+/).length*0.55);
+  const cf=(confidence!=null?confidence:lastConfidence);
+  sessionTurns.push({text:text, seconds:secs, confidence:cf, grammar:a.grammar, fixed:a, pron:pronForTurn(text,secs,cf), pauses:pauseEstimate(text,secs)});
+  if(!a.isPerfect) mistakes.push(a);
+  freeTurns++; startQuotaTimer();
+  const low=text.toLowerCase();
+  const hit=FREE_REPLIES.find(r=>r.k.some(k=>low.includes(k)));
+  const w=contentWord(text);
+  const reply=hit || (w? {ai:cap15("You mentioned "+w+". Can you tell me more about it?"), zh:"你提到了一个关键词，AI 贴着它继续问你：能再多说一点吗？"} : FREE_FALLBACKS[(freeTurns-1)%FREE_FALLBACKS.length]);
+  showTyping();
+  setTimeout(()=>{ hideTyping(); addAI(reply.ai, reply.zh); speak(reply.ai); setHints(FREE_HINTS); },600);
+}
+function handleUser(text, seconds, confidence){
+  if(!text.trim()) return;
+  if(practiceMode==='free'){ handleFreeUser(text, seconds, confidence); return; }
+  addUser(text);
+  const a=analyze(text);
+  const secs=seconds||Math.max(2, text.split(/\s+/).length*0.55);
+  const cf=(confidence!=null?confidence:lastConfidence);
+  sessionTurns.push({text:text, seconds:secs, confidence:cf, grammar:a.grammar, fixed:a, pron:pronForTurn(text,secs,cf), pauses:pauseEstimate(text,secs)});
+  if(!a.isPerfect) mistakes.push(a);
+  turns++; updateProgress(); startQuotaTimer();
+  showTyping();
+  setTimeout(()=>{
+    hideTyping();
+    if(stepIdx<SCENARIOS[current].steps.length){ const r=aiGuidedReply(text); addAI(r.en, r.zh); speak(r.en); const step=SCENARIOS[current].steps[stepIdx]; stepIdx++; setHints(step.hints); }
+    else { addAI("Great job! You finished this scenario. Check your report now.","太棒了，你完成了这个场景。点「结束练习」看你的五维报告吧。"); }
+  },600);
+}
+function sendText(){ const v=$('textInput').value; if(!v.trim()){ showToast('先输入一句英文试试'); return; } $('textInput').value=''; handleUser(v, null, null); }
+
+/* ---------- 免费额度计时（每天10分钟，超限提示） ---------- */
+function fmtQuota(sec){ sec=Math.max(0,sec); return Math.floor(sec/60)+' 分 '+String(sec%60).padStart(2,'0')+' 秒'; }
+function startQuotaTimer(){
+  if(quotaTimer) return;
+  quotaTimer=setInterval(()=>{
+    if(!$('view-practice').classList.contains('active')) return;
+    if(quotaSeconds>0){ quotaSeconds--; $('quotaText').textContent=fmtQuota(quotaSeconds); $('quotaTag').textContent='今日免费额度 '+Math.floor(quotaSeconds/60)+':'+String(quotaSeconds%60).padStart(2,'0'); if(quotaSeconds<=60) $('quotaTag').classList.add('warn'); if(quotaSeconds===60&&!quotaWarned){ quotaWarned=true; $('quotaWarn').classList.add('show'); showToast('⏱ 已经练了 9 分钟，今日免费额度只剩 1 分钟，把这一轮说完就好'); } if(quotaSeconds%15===0) persist(); }
+    else { showToast('⏱ 今日免费 10 分钟已用完（Demo 不拦截，可继续练；正式版超限后提示升级，见「付费」页）'); clearInterval(quotaTimer); quotaTimer=null; persist(); }
+  },1000);
+}
+
+/* ---------- 五维评分引擎 ---------- */
+function computeReport(){
+  const totalSteps=SCENARIOS[current].steps.length+1;
+  const allText=sessionTurns.map(t=>t.text).join(' ');
+  const words=allText.split(/\s+/).filter(Boolean);
+  const totalWords=words.length;
+  const totalSec=sessionTurns.reduce((a,t)=>a+t.seconds,0)||1;
+  const wpm=totalWords/(totalSec/60);
+  const fillers=(allText.match(/\b(um|uh|er|erm)\b/gi)||[]).length + fillerCount;
+  /* 流利度：语速 + 填充词实测 */
+  let fluency=Math.round(Math.min(100, Math.max(15, (wpm/130)*85 + 15 - fillers*4)));
+  /* 发音：逐句实测（置信度60%+语速25%+完整度15%）取全场平均，不再只用单一近似分 */
+  let pron=sessionTurns.length? Math.round(sessionTurns.reduce((a,t)=>a+(t.pron||76),0)/sessionTurns.length) : 76;
+  pron=Math.min(97, Math.max(35, pron));
+  const confs=sessionTurns.map(t=>t.confidence).filter(c=>c!=null);
+  const avgConf=confs.length? Math.round(confs.reduce((a,b)=>a+b,0)/confs.length*100) : null;
+  const pauses=sessionTurns.reduce((a,t)=>a+(t.pauses||0),0);
+  const errCount=sessionTurns.filter(t=>!t.fixed.isPerfect).length;
+  /* 语法：逐句规则评分平均 */
+  const grammar=sessionTurns.length? Math.round(sessionTurns.reduce((a,t)=>a+t.grammar,0)/sessionTurns.length) : 0;
+  /* 词汇：不重复词比例 + 词量 */
+  const uniq=new Set(words.map(w=>w.toLowerCase().replace(/[^a-z']/g,''))).size;
+  const vocab=Math.round(Math.min(98, Math.max(30, (uniq/Math.max(totalWords,1))*130 + Math.min(totalWords,40)*0.5)));
+  /* 完成度：轮数 / 场景总轮数 */
+  const completion=Math.round(Math.min(100,(turns/totalSteps)*100));
+  const total=Math.round(fluency*0.25 + pron*0.20 + grammar*0.20 + vocab*0.15 + completion*0.20);
+  /* 一错一改：只挑 1 个，语气先肯定敢开口，再说要改的 */
+  const praise="先夸一句：你敢开口说完整句，这一步最重要，很多人卡在这里就不敢说了。下面只改 1 个最值得改的，改完就比刚才更好。";
+  let fix=null;
+  const bad=sessionTurns.find(t=>!t.fixed.isPerfect);
+  if(bad) fix={original:bad.fixed.original, corrected:bad.fixed.corrected, note:praise+" "+bad.fixed.notes[0].note};
+  else if(fluency<60) fix={original:"（整场）", corrected:"Try speaking in full sentences, a little slower.", note:praise+" 这次没有明显语法错，最该改的是流利度：句子太短、停顿多，先把一句说完整再加速。"};
+  else fix={original:"（整场）", corrected:sessionTurns[0]?sessionTurns[0].fixed.corrected:"", note:praise+" 这次没有抓到明显错误，继续保持。下次试着把句子说长一点，词汇分会更高。"};
+  /* 场景目标过关判定 */
+  const tgt=TARGETS[current]||{sentences:5,newWords:3};
+  const vocabWords=(SCENARIOS[current].vocab||[]).map(v=>v[0].toLowerCase());
+  const usedNew=vocabWords.filter(w=>allText.toLowerCase().includes(w)).length;
+  const passed=turns>=tgt.sentences && usedNew>=Math.min(tgt.newWords, vocabWords.length||tgt.newWords);
+  return {scene:SCENARIOS[current].title, sceneKey:current, dims:{fluency,pron,grammar,vocab,completion}, total, wpm:Math.round(wpm), fillers, fix, turns, uniq, totalWords, avgConf, pauses, errCount, target:tgt, usedNew, passed};
+}
+function dimExplanations(r){
+  const d=r.dims;
+  return [
+   ["流利度", d.fluency, r.wpm<80?("语速约 "+r.wpm+" 词/分钟，偏慢，加上约 "+r.pauses+" 次长停顿、"+r.fillers+" 次填充词，所以流利度低——问题主要是停顿多，不是不会说。"):(r.fillers>=3?("语速 "+r.wpm+" 词/分钟不错，但填充词有 "+r.fillers+" 次，拉低了流利度，少说 um/uh 就能涨。"):("语速 "+r.wpm+" 词/分钟、停顿约 "+r.pauses+" 次，节奏比较稳，流利度不错。"))],
+   ["发音", d.pron, (r.avgConf!=null?("逐句实测：识别置信度平均 "+r.avgConf+"%，加语速匹配和句子完整度加权。"):("这次是打字练习，没有录音，发音分用基线估算；用麦克风练一次会更准。"))+(d.pron<65?"有几句识别不太稳，多半是个别词读得含糊，看下方逐词标注重点练。":"整体读得清楚，识别很稳。")],
+   ["语法", d.grammar, r.errCount?("全场有 "+r.errCount+" 句被抓到语法问题，最典型的就是报告里「一错一改」那句，先改它。"):("这次没抓到语法错误，句子结构用得对。")],
+   ["词汇", d.vocab, ("全场说了 "+r.totalWords+" 个词，其中不重复词 "+r.uniq+" 个，用到了 "+r.usedNew+" 个本场景新词。")+(d.vocab<60?"词汇分低主要是重复用同样的词，换几个新词说同一句，分会明显涨。":"用词有变化，不只靠几个老词撑。")],
+   ["完成度", d.completion, ("目标是说满 "+r.target.sentences+" 句、用到 "+r.target.newWords+" 个新词；你说了 "+r.turns+" 句、用上 "+r.usedNew+" 个新词，"+(r.passed?"过关了 🎉":"还差一点，下次补上就过关。"))]
+  ];
+}
+function wordPronHTML(){
+  if(!sessionTurns.length) return '';
+  const chips=[];
+  sessionTurns.forEach(t=>{
+    t.text.split(/\s+/).filter(Boolean).forEach(w=>{
+      const clean=w.replace(/[^A-Za-z']/g,''); if(!clean) return;
+      const suspect=(t.confidence!=null&&t.confidence<0.75&&clean.length>=5)||(clean.length>=8&&(t.pron||100)<70);
+      chips.push(suspect?`<button class="chip" style="color:var(--red);border-color:#fecdca;background:#fef3f2;font-weight:700" onclick="speakTwice(decodeURIComponent('${encodeURIComponent(clean)}'))">${escapeHtml(clean)} ⚠️ 点我听两遍</button>`:`<button class="chip" onclick="speak(decodeURIComponent('${encodeURIComponent(clean)}'))">${escapeHtml(clean)}</button>`);
+    });
+  });
+  if(!chips.length) return '';
+  return `<div class="card report-card" style="margin-top:14px"><h3 style="margin:0 0 6px;font-size:15px">🔤 逐词发音标注（Demo 近似）</h3><p style="margin:0 0 10px;color:var(--muted);font-size:13px;line-height:1.6">带 ⚠️ 的词是可能读不准的词（正式版会用音素级评测逐词打分）。点 ⚠️ 的词会读<b>两遍：第一遍慢，第二遍正常速度</b>，跟着读第二遍就行；点其他词听一遍正常读音。</p><div style="display:flex;gap:6px;flex-wrap:wrap">${chips.join('')}</div></div>`;
+}
+function finishPractice(){
+  if(practiceMode==='free'){
+    if(freeTurns===0){ showToast('先聊一句，再结束自由聊天'); return; }
+    showToast('💬 自由聊天结束：这次聊了 '+freeTurns+' 轮。想看五维报告，切回闯关模式练一个场景吧');
+    return;
+  }
+  if(turns===0){ showToast('先说至少一句，再结束看报告'); return; }
+  lastReport=computeReport();
+  myBest=Math.max(myBest,lastReport.total);
+  const mins=Math.max(1, Math.round(((Date.now()-(practiceStartedAt||Date.now()))/60000)*10)/10);
+  history.push({demo:false, ts:Date.now(), date:new Date().toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}), scene:lastReport.scene, total:lastReport.total, lv:levelOf(lastReport.total).lv, mins:mins});
+  /* 错句本：把这次说错的句子收进来，同句重复出现就累计次数 */
+  sessionTurns.filter(t=>!t.fixed.isPerfect).forEach(t=>{
+    const key=t.fixed.original.toLowerCase();
+    const ex=mistakeBook.find(m=>m.key===key);
+    if(ex){ ex.count++; ex.ts=Date.now(); ex.date=todayKey(); }
+    else mistakeBook.push({key, original:t.fixed.original, corrected:t.fixed.corrected, note:t.fixed.notes[0].note, scene:lastReport.scene, date:todayKey(), ts:Date.now(), count:1});
+  });
+  /* 每日任务累计 */
+  if(dailyDate!==todayKey()){ dailyDate=todayKey(); dailyMinutes=0; }
+  dailyMinutes=Math.round((dailyMinutes+mins)*10)/10;
+  persist();
+  go('report');
+  const gap=nextLevelGap(lastReport.total);
+  showToast('报告生成：总分 '+lastReport.total+' · Lv'+levelOf(lastReport.total).lv+(gap?'，距 Lv'+gap.next.lv+' 还差 '+gap.need+' 分':'，已到最高级'));
+}
+
+/* ---------- 报告页 ---------- */
+function radarSVG(d){
+  const cx=130,cy=118,R=84, labels=["流利度","发音","语法","词汇","完成度"], vals=[d.fluency,d.pron,d.grammar,d.vocab,d.completion];
+  const pt=(i,r)=>{ const a=-Math.PI/2 + i*2*Math.PI/5; return [cx+r*Math.cos(a), cy+r*Math.sin(a)]; };
+  let grid='';
+  [0.25,0.5,0.75,1].forEach(f=>{ grid+='<polygon points="'+labels.map((_,i)=>pt(i,R*f).join(',')).join(' ')+'" fill="none" stroke="var(--line)"/>'; });
+  let axes='',labs='';
+  labels.forEach((l,i)=>{ const p=pt(i,R); axes+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="var(--line)"/>'; const lp=pt(i,R+20); labs+='<text x="'+lp[0]+'" y="'+lp[1]+'" font-size="12" fill="var(--muted)" text-anchor="middle">'+l+' '+vals[i]+'</text>'; });
+  const minIdx=vals.indexOf(Math.min.apply(null,vals));
+  const poly=vals.map((v,i)=>pt(i,R*v/100).join(',')).join(' ');
+  const dots=vals.map((v,i)=>{ const p=pt(i,R*v/100); const low=i===minIdx; return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(low?6:4)+'" fill="'+(low?'#dc2626':'#1d4ed8')+'" stroke="#fff" stroke-width="1.5"/>'; }).join('');
+  const labs2=labels.map((l,i)=>{ const lp=pt(i,R+20); const low=i===minIdx; return '<text x="'+lp[0]+'" y="'+lp[1]+'" font-size="'+(low?13:12)+'" font-weight="'+(low?800:400)+'" fill="'+(low?'#dc2626':'var(--muted)')+'" text-anchor="middle">'+l+' '+vals[i]+(low?' · 最低':'')+'</text>'; }).join('');
+  return '<svg viewBox="0 0 260 240" style="width:100%;max-width:320px;display:block;margin:0 auto" role="img" aria-label="五维雷达图">'+grid+axes+'<polygon points="'+poly+'" fill="rgba(29,78,216,.38)" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round"/>'+dots+labs2+'</svg><p style="text-align:center;margin:4px 0 0;font-size:13px;color:#dc2626;font-weight:700">🔴 红点那项是这次最低的：'+labels[minIdx]+' '+vals[minIdx]+' 分，先练它最划算</p>';
+}
+function renderReport(){
+  const box=$('reportBody');
+  if(!lastReport){ box.innerHTML='<div class="card empty"><div style="font-size:40px">📊</div><h3>还没有报告</h3><p>先去练一次，结束时点「结束练习」，这里就会生成你的五维报告。</p><button class="btn-primary" onclick="go(\'practice\')">去练习</button></div>'; return; }
+  const r=lastReport, L=levelOf(r.total), gap=nextLevelGap(r.total);
+  const prev=history.length>1? history[history.length-2]:null;
+  const delta=prev? r.total-prev.total : null;
+  box.innerHTML=`
+  <div class="report-grid">
+    <div class="card report-card"><h3 style="margin:0 0 4px;font-size:15px">五维雷达 · ${escapeHtml(r.scene)}</h3>${radarSVG(r.dims)}
+      <div class="dim-row"><span>语速实测</span><b>${r.wpm} 词/分钟</b></div>
+      <div class="dim-row"><span>填充词 um / uh</span><b>${r.fillers} 次</b></div>
+      <div class="dim-row" style="border:0"><span>对话轮数</span><b>${r.turns} 轮</b></div>
+      <h4 style="margin:14px 0 2px;font-size:14px">每一项为什么是这个分</h4>
+      ${dimExplanations(r).map(x=>`<div class="dim-explain"><b>${x[0]} ${x[1]} 分：</b>${escapeHtml(x[2])}</div>`).join('')}
+      <p style="font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.6">发音评测方式：逐句实测——识别置信度 60% + 语速匹配 25% + 句子完整度 15%，全场平均（Demo 近似，正式版接音素级评测）。</p>
+    </div>
+    <div>
+      <div class="card report-card" style="margin-bottom:14px">
+        <p style="margin:0;color:var(--muted);font-size:13px">${userName?escapeHtml(userName):'访客'} · 本次总分</p>
+        <div class="big-score">${r.total} <span style="font-size:20px;color:var(--muted)">/ 100</span></div>
+        <p style="margin:6px 0 0;font-size:16px">当前等级：<span class="badge-lv">Lv${L.lv}</span> <b>${L.name}</b>${delta!==null?` · 较上次 <b style="color:${delta>=0?'var(--green)':'var(--red)'}">${delta>=0?'+':''}${delta} 分</b>`:''}</p>
+        <p style="margin:8px 0 0;font-size:14.5px;background:var(--green-soft);border-radius:10px;padding:9px 12px">💬 一句总评：${delta===null?'第一次正式出报告，先记住这个分数，下次就能看出进步了。':(delta>=5?'明显比上次更流利、更敢说了，总分涨了 '+delta+' 分，保持这个节奏。':(delta>0?'比上次涨了 '+delta+' 分，稳步进步中，今天比昨天流利一点点也是赢。':(delta===0?'和上次持平，分数稳住了，下一步专攻错句本里最常错的那句。':'这次比上次低了 '+Math.abs(delta)+' 分，状态有起伏很正常，先去错句本把最常错的句子复习一遍。')))}${r.passed?' 本场景目标也过关了 🎉':' 本场景目标还差一点：'+(r.turns<r.target.sentences?'多说 '+(r.target.sentences-r.turns)+' 句':'再用上几个本场景新词')+'就过关。'}</p>
+        <p style="margin:6px 0 0;color:var(--muted);font-size:13.5px">${L.can}</p>
+        ${gap?`<p style="margin:10px 0 0">距 <b>Lv${gap.next.lv} · ${gap.next.name}</b> 还差 <b style="color:var(--blue)">${gap.need} 分</b> —— 按你的进步速度，<b>再练约 ${sessionsNeeded(r.total)} 次就能升 Lv${gap.next.lv}</b>。下一级要求：${gap.next.can}</p><p style="margin:8px 0 0;font-size:14.5px;background:var(--blue-soft);border-radius:10px;padding:9px 12px">🔓 ${nextUnlockText(r.total)}</p>`:`<p style="margin:10px 0 0"><b>已达到最高等级 Lv8 🎉</b> · 所有场景都能练了</p>`}
+        <div class="bar" style="margin-top:10px"><i style="width:${gap? Math.round((r.total-L.min)/((LEVELS[L.lv]?LEVELS[L.lv].min:100)-L.min)*100):100}%"></i></div>
+      </div>
+      <div class="fix-box">
+        <h3 style="margin:0 0 8px;font-size:15px">🎯 一错一改 · 这次只改这 1 个</h3>
+        <p style="margin:0 0 4px;font-size:13.5px;color:var(--muted)">${escapeHtml(r.fix.note)}</p>
+        ${r.fix.original&&r.fix.original!=='（整场）'?`<p style="margin:6px 0"><span class="orig">${escapeHtml(r.fix.original)}</span></p>`:''}
+        <p class="corr" style="margin:6px 0">→ ${escapeHtml(r.fix.corrected)}</p>
+        <button class="chip blue" onclick="speak(decodeURIComponent('${encodeURIComponent(r.fix.corrected)}'))">🔊 听示范并跟读</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+        <button class="home-back-btn" style="font-size:16px;padding:13px 22px" onclick="go('home')">🏠 返回首页</button>
+        <button class="btn-primary" onclick="resetChat();go('practice')">再练一次</button>
+        <button class="btn-outline" onclick="go('levels')">看等级地图</button>
+        <button class="btn-outline" onclick="go('history')">看历史曲线</button>
+      </div>
+    </div>
+  </div>
+  ${wordPronHTML()}`;
+}
+
+/* ---------- 等级页 ---------- */
+function renderLevels(){
+  const L=levelOf(myBest);
+  $('myPosition').innerHTML=`<p style="margin:0;font-size:15px">我的当前位置：<span class="badge-lv">Lv${L.lv}</span> <b>${L.name}</b>（最好成绩 ${myBest} 分）${nextLevelGap(myBest)?` · 距 Lv${nextLevelGap(myBest).next.lv} 还差 ${nextLevelGap(myBest).need} 分，<b style="color:var(--blue)">再练约 ${sessionsNeeded(myBest)} 次就能升 Lv${nextLevelGap(myBest).next.lv}</b>`:''}</p>${nextLevelGap(myBest)?`<p style="margin:10px 0 0;font-size:15px;background:var(--blue-soft);border-radius:10px;padding:11px 14px;line-height:1.7">🔓 <b>${nextUnlockText(myBest)}</b>，升上去就能练，冲这个目标练更有劲。</p>`:''}${placement?`<p style="margin:8px 0 0;font-size:13.5px;color:var(--muted)">定级测试结果：${escapeHtml(placement.date)} 测得 <b>Lv${placement.lv}</b>（${placement.score} 分，${escapeHtml(placement.diffLabel||'标准')}难度），已作为你的初始等级。</p>`:''}`;
+  $('roadmap').innerHTML=LEVELS.map(x=>`<div class="road-dot ${x.lv<L.lv?'done':x.lv===L.lv?'now':''}">Lv${x.lv}<br>${x.name}</div>`).join('');
+  $('lvlTable').innerHTML=LEVELS.map(x=>`<tr class="${x.lv===L.lv?'mine':''}"><td><b>Lv${x.lv}</b> ${x.lv===L.lv?'· 我在这':''}</td><td>${x.lv===8?'≥ 93':x.min+' – '+((LEVELS[x.lv]?LEVELS[x.lv].min:100)-1)}</td><td>${x.can}</td></tr>`).join('');
+}
+
+/* ---------- 历史页 ---------- */
+function renderHistory(){
+  const sorted=history.slice().sort((a,b)=>(b.ts||0)-(a.ts||0));
+  const totalMins=history.reduce((a,h)=>a+(h.mins||0),0);
+  const nowTs=Date.now(); const thisWeek=history.filter(h=>h.ts&&nowTs-h.ts<7*864e5).reduce((a,h)=>a+(h.mins||0),0); const lastWeek=history.filter(h=>h.ts&&nowTs-h.ts>=7*864e5&&nowTs-h.ts<14*864e5).reduce((a,h)=>a+(h.mins||0),0); const weekDiff=Math.round((thisWeek-lastWeek)*10)/10; const weekMsg=weekDiff>0?('你这周比上周多练了 '+weekDiff+' 分钟 🎉 继续保持'):weekDiff<0?('你这周比上周少练了 '+Math.abs(weekDiff)+' 分钟，今天补上一点就追回来了'):('你这周和上周练得一样多，都是 '+Math.round(thisWeek)+' 分钟');
+  $('historyTotals').innerHTML=`<div style="display:flex;gap:22px;flex-wrap:wrap;font-size:14.5px"><span>总练习时长 <b>${Math.round(totalMins)} 分钟</b></span><span>总次数 <b>${history.length} 次</b></span><span>当前等级 <span class="badge-lv">Lv${myLevel().lv}</span> <b>${myLevel().name}</b></span><span>连续打卡 <b>${streak} 天</b></span></div><p style="margin:12px 0 0;font-size:15.5px;background:var(--green-soft);border-radius:10px;padding:11px 14px;line-height:1.7">📅 <b>${weekMsg}</b><span style="color:var(--muted);font-size:13px">（这周 ${Math.round(thisWeek)} 分钟 · 上周 ${Math.round(lastWeek)} 分钟）</span></p>`;
+  const pts=history.map((h,i)=>({x:i,y:h.total}));
+  let chart='<p style="color:var(--muted)">暂无数据</p>';
+  if(pts.length){
+    const W=640,H=180,pad=28, max=100;
+    const X=i=> pad + (pts.length===1? (W-2*pad)/2 : i*(W-2*pad)/(pts.length-1));
+    const Y=v=> H-pad - (v/max)*(H-2*pad);
+    let path=pts.map((p,i)=>(i===0?'M':'L')+X(p.x).toFixed(1)+','+Y(p.y).toFixed(1)).join(' ');
+    let dots=pts.map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4" fill="var(--blue)"/><text x="${X(p.x)}" y="${Y(p.y)-10}" font-size="11" text-anchor="middle" fill="var(--text)">${p.y} · Lv${levelOf(p.y).lv}</text>`).join('');
+    let grid=[20,50,80].map(v=>`<line x1="${pad}" y1="${Y(v)}" x2="${W-pad}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="3 3"/><text x="4" y="${Y(v)+4}" font-size="10" fill="var(--muted)">${v}</text>`).join('');
+    chart=`<svg viewBox="0 0 ${W} ${H}" style="width:100%" role="img" aria-label="历次总分变化折线图">${grid}<path d="${path}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>${dots}</svg>`;
+  }
+  $('chartBox').innerHTML=chart;
+  $('historyList').innerHTML= sorted.length? sorted.map(h=>`<div class="hist-item"><div><b>${escapeHtml(h.scene)}</b> <span style="color:var(--muted);font-size:12.5px">${h.ts?new Date(h.ts).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}):escapeHtml(h.date)}${h.demo?' · 示例数据':''} · 练了 <b>${h.mins||'?'} 分钟</b></span></div><div>总分 <b>${h.total}</b> <span class="badge-lv">Lv${h.lv}</span></div></div>`).join('') : '<div class="empty">还没有记录，去练第一次吧。</div>';
+  /* 错句本筛选选项 */
+  const scenes=[...new Set(mistakeBook.map(m=>m.scene))];
+  const sf=$('mbSceneFilter'); const cur=sf.value;
+  sf.innerHTML='<option value="">全部场景</option>'+scenes.map(s=>`<option ${s===cur?'selected':''}>${escapeHtml(s)}</option>`).join('');
+  renderMistakeBook();
+}
+function renderMistakeBook(){
+  const box=$('mistakeBook'); if(!box) return;
+  const sf=($('mbSceneFilter')||{}).value||''; const df=($('mbDateFilter')||{}).value||'';
+  let list=mistakeBook.slice().sort((a,b)=>(a.ts||0)-(b.ts||0)||(b.count||0)-(a.count||0)); /* 太久没复习（上次出错最早）的排前面，同时间再看错的次数 */
+  if(sf) list=list.filter(m=>m.scene===sf);
+  if(df==='today') list=list.filter(m=>m.date===todayKey());
+  if(df==='week') list=list.filter(m=>Date.now()-m.ts<7*864e5);
+  if(!list.length){ box.innerHTML='<div class="empty" style="padding:18px">还没有错句。练完一次，错句会自动收进这里。</div>'; return; }
+  box.innerHTML=list.map(m=>{ const days=m.ts?Math.floor((Date.now()-m.ts)/864e5):0; const when=m.ts?new Date(m.ts).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}):escapeHtml(m.date||''); const ago=days<=0?'今天':days===1?'昨天':days+' 天前'; const stale=days>=3; return `<div style="padding:12px 0;border-bottom:1px dashed var(--line)"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b style="color:var(--red)">${escapeHtml(m.original)}</b><span style="font-size:12px;color:var(--muted)">${escapeHtml(m.scene)} · 错过 ${m.count} 次</span></div><div style="font-size:13px;margin:5px 0;line-height:1.6"><span style="background:${stale?'#fef3f2':'var(--surface2)'};color:${stale?'var(--red)':'var(--muted)'};border-radius:999px;padding:4px 10px;font-weight:${stale?'700':'500'}">🕐 上次说错：${ago}（${when}）${stale?' · 已经 '+days+' 天没复习了，先练这句':''}</span></div><div style="color:var(--green);font-weight:700;margin:3px 0">→ ${escapeHtml(m.corrected)}</div><div style="font-size:13px;color:var(--muted);line-height:1.7">${escapeHtml(m.note)}</div><button class="chip blue" style="margin-top:6px" onclick="speakHintSlow(decodeURIComponent('${encodeURIComponent(m.corrected)}'),'🎤 听完了？跟着读一遍这句正确的')">🔊 跟读正确句</button></div>`; }).join('');
+}
+
+/* ---------- 语音识别 ---------- */
+function showMicError(html){ const b=$('micError'); if(b){ b.innerHTML=html; b.classList.add('show'); } }
+function hideMicError(){ const b=$('micError'); if(b){ b.classList.remove('show'); b.innerHTML=''; } }
+function showTyping(){ hideTyping(); const w=document.createElement('div'); w.className='msg-row ai'; w.id='typingRow'; w.innerHTML='<div class="avatar ai">🤖</div><div><div class="bubble" style="color:var(--muted)">💭 AI 正在听、正在想…</div></div>'; $('messages').appendChild(w); $('messages').scrollTop=$('messages').scrollHeight; }
+function hideTyping(){ const t=$('typingRow'); if(t) t.remove(); }
+let pendingFinal=null, pendingTimer=null, stopGraceTimer=null;
+function queueFinal(txt, conf){
+  pendingFinal={txt, conf};
+  if(pendingTimer) clearTimeout(pendingTimer);
+  /* 松开太快不断句：等 900ms，看后面还有没有话跟上来，合并后再发送 */
+  pendingTimer=setTimeout(()=>{ const p=pendingFinal; pendingFinal=null; if(p&&p.txt) handleUser(p.txt, Math.max(1,(Date.now()-recStart)/1000), p.conf); },900);
+}
+function micPressStart(e){ if(e) e.preventDefault(); startMicHold(); }
+function micPressEnd(e){ if(e) e.preventDefault(); stopMicNow(); }
+function toggleMic(){ if(isRecording) stopMicNow(); else startMicHold(); }
+function stopMicNow(){
+  if(stopGraceTimer){ clearTimeout(stopGraceTimer); stopGraceTimer=null; }
+  const btn=$('micBtn'); if(btn){ btn.classList.remove('recording','holding'); btn.textContent='🎤'; }
+  if(recognition&&isRecording){ $('micHint').textContent='已松开，马上停了，正在把你刚说的变成文字…'; try{ recognition.stop(); }catch(e){} }
+}
+function startMicHold(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ showMicError('🎤 是浏览器不支持，不是你操作的问题：这个浏览器没有语音识别，所以麦克风用不了。<br>解决办法：点右上角菜单，选<b>「在 Chrome 中打开」</b>（电脑或安卓都行）；暂时换不了的话，直接在下方输入框<b>打字练习</b>，一样能出报告。'); $('textInput').focus(); return; }
+  if(!navigator.onLine){ showMicError('📡 是没网，不是麦克风坏了：语音识别要联网才能把声音变成文字。<br>解决办法：连上 <b>Wi-Fi 或移动数据</b>，等信号恢复后再按住麦克风；没网时先<b>打字练习</b>，报告照常生成。'); return; }
+  if(isRecording) return;
+  hideMicError();
+  recognition=new SR(); recognition.lang='en-US'; recognition.interimResults=true; recognition.continuous=true; recognition.maxAlternatives=1;
+  recognition.onstart=()=>{ isRecording=true; recStart=Date.now(); $('micBtn').classList.add('recording','holding'); $('micBtn').textContent='⏹'; $('micHint').textContent='🎙 正在听… 按住别松开，你说的话会立刻变成字幕；说完松开，马上就停'; };
+  recognition.onresult=(e)=>{
+    let interim='', finalTxt='', conf=null;
+    for(let i=e.resultIndex;i<e.results.length;i++){ const r=e.results[i]; if(r[0].confidence) conf=r[0].confidence; if(r.isFinal) finalTxt+=r[0].transcript; else interim+=r[0].transcript; }
+    if(conf!=null) lastConfidence=conf;
+    const shown=cleanTranscript(finalTxt+interim);
+    if(shown) $('micHint').textContent='🎙 实时字幕：'+shown+'（“嗯、um”这类填充词已自动过滤，不会记进去）';
+    if(finalTxt){
+      const cleaned=cleanTranscript(finalTxt);
+      if(!cleaned){ showToast('只听到填充词或噪音，没记进去，再说一次完整的句子吧'); return; }
+      if(conf!=null&&conf<0.25&&cleaned.split(/\s+/).length<=2){ showToast('🔊 噪音有点大，这句没听清，靠近麦克风再说一次'); return; }
+      queueFinal(cleaned, conf);
+    }
+  };
+  recognition.onerror=(e)=>{
+    const err=e&&e.error?e.error:'';
+    if(err==='not-allowed'||err==='service-not-allowed'){ showMicError('🎤 是麦克风没开权限，不是页面坏了：浏览器把麦克风拦住了，所以听不到你说话。<br>解决办法：点地址栏左侧的 <b>🔒 图标 → 网站设置 → 麦克风 → 改成「允许」</b>，然后<b>刷新页面</b>再按住试一次。iPhone 请去「设置 → Safari（或 Chrome）→ 麦克风」里改成允许。实在弄不好，先用<b>打字练习</b>，功能一样。'); }
+    else if(err==='network'){ showMicError('📡 是网络连不上语音服务，不是麦克风坏了。<br>解决办法：看一眼右上角信号，换到 <b>Wi-Fi 或移动数据</b>更稳的地方再试；也可以先<b>打字练习</b>，不受影响。'); }
+    else if(err==='no-speech'){ showToast('没听到声音，靠近麦克风再说一次，或者打字也行'); }
+    else if(err==='audio-capture'){ showMicError('🎤 是没找到麦克风设备，不是你说得不对。<br>解决办法：看看耳机有没有插好、蓝牙耳机连没连上，再去系统「设置 → 隐私 → 麦克风」确认没被关掉；也可以先<b>打字练习</b>。'); }
+    else { showToast('没听清，再试一次或打字输入'); }
+  };
+  recognition.onend=()=>{ isRecording=false; const b=$('micBtn'); if(b){ b.classList.remove('recording','holding'); b.textContent='🎤'; } $('micHint').textContent='按住麦克风说话，松开马上停（Chrome 效果最好）· AI 会用语音回复 + 实时字幕'; };
+  try{ recognition.start(); }catch(e){ showToast('麦克风启动失败，再点一次试试'); }
+}
+
+/* ---------- 每日任务 · 打卡 · 连续天数 ---------- */
+function dailySceneKey(){ const keys=Object.keys(SCENARIOS).filter(k=>!sceneLocked(SCENARIOS[k])); const day=Math.floor(Date.now()/864e5); return keys[day%keys.length]||'intro'; }
+function renderDaily(){
+  const box=$('homeDaily'); if(!box) return;
+  const key=dailySceneKey(); const s=SCENARIOS[key];
+  const goal=5; const pct=Math.min(100, Math.round(dailyMinutes/goal*100));
+  const yest=new Date(Date.now()-864e5).toLocaleDateString('zh-CN');
+  const missed=lastCheckin && lastCheckin!==todayKey() && lastCheckin!==yest;
+  box.innerHTML=`
+  <div class="card daily-card">
+    <h3>📅 今日任务</h3>
+    <p>今日推荐场景：<b style="color:var(--text)">${s.icon} ${s.title}（${s.lv}）</b> · 目标：<b style="color:var(--text)">今天练满 ${goal} 分钟</b></p>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)"><span>今日已练 ${dailyMinutes} 分钟</span><span>${pct}%</span></div>
+    <div class="bar" style="margin:6px 0 12px"><i style="width:${pct}%"></i></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="btn-primary" onclick="startScenario('${key}')">去练今日场景</button>
+      ${checkedToday?'<span style="color:var(--green);font-weight:700">✅ 今天已打卡</span>':(dailyMinutes>=goal?'<button class="btn-outline" onclick="doCheckin()">✔ 目标达成，打卡</button>':'<span style="font-size:13px;color:var(--muted)">练满 '+goal+' 分钟后就能打卡</span>')}
+      <span style="font-size:13.5px">🔥 连续打卡 <b>${streak}</b> 天</span>
+    </div>
+    ${missed?'<p style="color:var(--amber);font-weight:700;margin-top:10px">⚠️ 昨天没打卡，连续天数断了。今天练满 '+goal+' 分钟打上卡，重新攒起来。</p>':''}
+  </div>
+  <div class="card daily-card">
+    <h3>🎯 还不知道自己是 Lv 几？</h3>
+    <p>${placement?('你上次定级是 <b style="color:var(--text)">Lv'+placement.lv+'</b>（'+placement.score+' 分，'+escapeHtml(placement.date)+'）。想再测一次也行，1 分钟就好。'):('先花 1 分钟做个定级测试：跟读 + 自由说，马上给你初始等级，之后场景难度会按你的等级来推。')}</p>
+    <button class="btn-outline" onclick="go('placement')">▶ 开始定级测试（1 分钟）</button>
+    <p style="margin-top:10px">你现在是 <span class="badge-lv">Lv${myLevel().lv}</span> <b style="color:var(--text)">${myLevel().name}</b>${nextLevelGap(myBest)?'，再练约 '+sessionsNeeded(myBest)+' 次就能升 Lv'+nextLevelGap(myBest).next.lv:''}</p>
+  </div>`;
+}
+function doCheckin(){
+  if(checkedToday){ showToast('今天已经打过卡了，明天继续'); return; }
+  const yest=new Date(Date.now()-864e5).toLocaleDateString('zh-CN');
+  streak=(lastCheckin===yest)? streak+1 : 1;
+  lastCheckin=todayKey(); checkedToday=true; persist(); renderDaily();
+  showToast('🎉 打卡成功！已连续打卡 '+streak+' 天');
+}
+
+/* ---------- 定级测试 ---------- */
+let placeTimerInt=null, placeLeft=60, placeActive='pq1';
+function startPlacement(){
+  $('placementRun').style.display=''; $('placeStartBtn').style.display='none'; $('placementResult').innerHTML='';
+  ['pq1','pq2','pq3'].forEach(id=>{ $(id).value=''; $(id).onfocus=()=>{ placeActive=id; }; });
+  placeLeft=60; $('placeTimer').textContent='60';
+  if(placeTimerInt) clearInterval(placeTimerInt);
+  placeTimerInt=setInterval(()=>{ placeLeft--; $('placeTimer').textContent=placeLeft; if(placeLeft<=0){ clearInterval(placeTimerInt); placeTimerInt=null; showToast('⏱ 1 分钟到，自动交卷'); submitPlacement(); } },1000);
+  showToast('开始！先跟读第 1 句，再自由说后两题，尽量多说');
+}
+function placeMic(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ showToast('这个浏览器不支持语音识别：请用 Chrome 打开，或直接打字作答'); return; }
+  if(!navigator.onLine){ showToast('现在没网，语音识别用不了，先打字作答吧'); return; }
+  const r=new SR(); r.lang='en-US'; r.interimResults=false;
+  r.onresult=(e)=>{ const t=cleanTranscript(e.results[0][0].transcript); const el=$(placeActive); el.value=(el.value?el.value+' ':'')+t; };
+  r.onerror=(e)=>{ if(e.error==='not-allowed') showToast('麦克风被拒绝：点地址栏 🔒 → 网站设置 → 麦克风改成允许，或直接打字作答'); else if(e.error==='network') showToast('网络连不上语音服务，检查网络或打字作答'); else showToast('没听清，再试一次或打字作答'); };
+  try{ r.start(); showToast('🎤 对着「'+placeActive.replace('pq','第 ')+' 题」的框说，识别完会自动填进去'); }catch(e){}
+}
+function submitPlacement(){
+  if(placeTimerInt){ clearInterval(placeTimerInt); placeTimerInt=null; }
+  const texts=['pq1','pq2','pq3'].map(id=>$(id).value.trim()).filter(Boolean);
+  if(!texts.length){ showToast('先说或写至少一句，再看定级结果'); $('placementRun').style.display=''; return; }
+  const diff=($('placeDiff')||{}).value||'standard';
+  const diffLabel=diff==='easy'?'简单':(diff==='hard'?'挑战':'标准');
+  const target=diff==='easy'?25:(diff==='hard'?65:45);
+  const all=texts.join(' '); const words=all.split(/\s+/).filter(Boolean);
+  const uniq=new Set(words.map(w=>w.toLowerCase().replace(/[^a-z']/g,''))).size;
+  const grammarAvg=Math.round(texts.reduce((a,t)=>a+analyze(t).grammar,0)/texts.length);
+  const completeness=Math.min(100, Math.round(words.length/target*100));
+  const vocabScore=Math.round(Math.min(100,(uniq/Math.max(words.length,1))*160));
+  let score=Math.round(grammarAvg*0.4+vocabScore*0.3+completeness*0.3);
+  if(diff==='hard') score=Math.max(5,score-4); if(diff==='easy') score=Math.min(98,score+3);
+  const L=levelOf(score);
+  placement={score, lv:L.lv, date:todayKey(), diffLabel};
+  if(!history.some(h=>!h.demo)) myBest=score; else myBest=Math.max(myBest,score);
+  persist();
+  $('placementRun').style.display='none'; $('placeStartBtn').style.display=''; $('placeStartBtn').textContent='↻ 再测一次';
+  $('placementResult').innerHTML=`<div style="background:var(--blue-soft);border-radius:14px;padding:16px;margin-bottom:14px"><p style="margin:0;font-size:14px;color:var(--muted)">你的初始等级（${diffLabel}难度）</p><div style="font-size:30px;font-weight:800;margin:4px 0">Lv${L.lv} · ${L.name} <span style="font-size:16px;color:var(--muted)">${score} 分</span></div><p style="margin:0;font-size:14px;line-height:1.7">${L.can}</p><p style="margin:8px 0 0;font-size:14px">${nextLevelGap(score)?('按每天练 10 分钟估算，<b>再练约 '+sessionsNeeded(score)+' 次就能升 Lv'+nextLevelGap(score).next.lv+'</b>。场景已按你的等级排好难度，先从 Lv'+L.lv+' 附近的练起。'):'已经是最高等级，太强了 🎉'}</p><button class="btn-primary" style="margin-top:12px" onclick="go('practice')">按这个等级开始练 →</button></div>`;
+  renderHome();
+  showToast('定级完成：Lv'+L.lv+' · '+L.name);
+}
+
+/* ---------- 新手引导（首次打开） ---------- */
+let obDone=false;
+function obListen(){ speakHintSlow('Hello, my name is Leo. Nice to meet you.','🔊 听完了？停了一秒，现在点麦克风跟读一遍'); }
+function obMic(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ $('obHint').textContent='这个浏览器不支持语音：用 Chrome 打开就能说话；现在先把这句打出来也一样。'; $('obInput').focus(); return; }
+  if(!navigator.onLine){ $('obHint').textContent='现在没网，语音用不了，先打字把这句写出来吧。'; $('obInput').focus(); return; }
+  const r=new SR(); r.lang='en-US'; r.interimResults=true;
+  r.onresult=(e)=>{ let t=''; for(let i=0;i<e.results.length;i++) t+=e.results[i][0].transcript; $('obInput').value=cleanTranscript(t); };
+  r.onerror=(e)=>{ $('obHint').textContent=(e.error==='not-allowed')?'麦克风被拒绝了：点地址栏 🔒 → 网站设置 → 麦克风改成“允许”，或直接打字。':'没听清，再点一次麦克风，或者打字也行。'; };
+  try{ r.start(); $('obHint').textContent='正在听… 跟读上面这句就行'; }catch(e){}
+}
+function obSubmit(){
+  if(obDone){ onboarded=true; persist(); $('onboard').style.display='none'; go('practice'); return; }
+  const v=$('obInput').value.trim();
+  if(!v){ showToast('先说一句或打一句试试，不用怕说错'); return; }
+  obDone=true;
+  $('obTitle').textContent='👍 说得好！你已经完成第一句了';
+  $('obText').innerHTML='接下来就这么练：<b>每天练满 10 分钟就够</b>（免费额度就是 10 分钟，首页有今日任务）。每次练完点练习页的「结束练习」，去顶部<b>「报告」</b>看五维分数和只改 1 个问题；想看自己升没升级，去<b>「等级」</b>页。错了的句子会自动进「历史」里的错句本，随时复习。';
+  $('obHint').textContent='点「说好了」就开始你的第一次正式练习';
+  showToast('🎉 第一关过了：敢开口就是 Lv1 的开始');
+}
+function obSkip(){ onboarded=true; persist(); $('onboard').style.display='none'; }
+
+/* ---------- 付费（Demo 演示） ---------- */
+function buyPlan(name){ showToast('这是 Demo：「'+name+'」只做演示，不会真的扣钱。正式版接入支付后可开通，每天可练 30 分钟'); }
+
+/* ---------- 初始化 ---------- */
+if(userName){ $('userBtn').textContent='👤 '+userName; $('loginState').textContent='已登录为「'+userName+'」（已保存在本设备）。'; $('nickInput').value=userName; }
+if(placement){ $('placementResult').innerHTML='<p style="margin:0 0 10px;font-size:14px;color:var(--muted)">上次定级：<b style="color:var(--text)">Lv'+placement.lv+' · '+placement.score+' 分</b>（'+escapeHtml(placement.date)+'，'+escapeHtml(placement.diffLabel||'标准')+'难度），已保存在本设备。</p>'; }
+renderHome(); renderScenarioList(); resetChat();
+document.querySelectorAll('.speed-bar button[data-rate]').forEach(b=>b.classList.toggle('active', b.dataset.rate===speechRate));
+if(!onboarded){ $('onboard').style.display='flex'; }
+</script>
+</body>
+</html>
