@@ -359,7 +359,7 @@ button{min-height:40px;cursor:pointer}
     </div>
     <div class="card report-card">
       <h3 style="margin:0 0 10px;font-size:16px">付费版（正式版上线后开通）</h3>
-      <div class="dim-row"><span>每天练习时长</span><b>月卡 2 小时 / 学期、年卡无限练</b></div>
+      <div class="dim-row"><span>每天练习时长</span><b>月卡 30 分钟 / 学期、年卡 1 小时</b></div>
       <div class="dim-row"><span>发音评测</span><b>音素级逐词评测</b></div>
       <div class="dim-row"><span>对话</span><b>真大模型实时对话</b></div>
       <div class="dim-row"><span>数据</span><b>账号云端同步，换设备不丢</b></div>
@@ -367,9 +367,16 @@ button{min-height:40px;cursor:pointer}
     </div>
   </div>
   <div class="scene-grid" style="margin-top:14px">
-    <div class="card report-card" style="text-align:center"><h3 style="margin:0">月卡</h3><div class="big-score" style="font-size:36px">¥9.9</div><p style="color:var(--muted);font-size:13.5px;margin:4px 0 12px">先试一个月，每天 2 小时</p><button class="btn-outline" onclick="buyPlan('月卡 9.9 元')">选月卡</button></div>
-    <div class="card report-card" style="text-align:center;border-color:var(--blue)"><h3 style="margin:0">学期卡 · 最划算</h3><div class="big-score" style="font-size:36px">¥29.9</div><p style="color:var(--muted);font-size:13.5px;margin:4px 0 12px">一学期无限练，够备考一轮</p><button class="btn-primary" onclick="buyPlan('学期卡 29.9 元')">选学期卡</button></div>
-    <div class="card report-card" style="text-align:center"><h3 style="margin:0">年卡</h3><div class="big-score" style="font-size:36px">¥59.9</div><p style="color:var(--muted);font-size:13.5px;margin:4px 0 12px">全年无限练，长期练最省</p><button class="btn-outline" onclick="buyPlan('年卡 59.9 元')">选年卡</button></div>
+    <div class="card report-card" style="text-align:center"><h3 style="margin:0">月卡</h3><div class="big-score" style="font-size:36px">¥9.9</div><p style="color:var(--muted);font-size:13.5px;margin:4px 0 12px">先试一个月，每天 30 分钟</p><button class="btn-outline" onclick="buyPlan('月卡 9.9 元')">选月卡</button></div>
+    <div class="card report-card" style="text-align:center;border-color:var(--blue)"><h3 style="margin:0">学期卡 · 最划算</h3><div class="big-score" style="font-size:36px">¥29.9</div><p style="color:var(--muted);font-size:13.5px;margin:4px 0 12px">一学期每天 1 小时，够备考一轮</p><button class="btn-primary" onclick="buyPlan('学期卡 29.9 元')">选学期卡</button></div>
+    <div class="card report-card" style="text-align:center"><h3 style="margin:0">年卡</h3><div class="big-score" style="font-size:36px">¥59.9</div><p style="color:var(--muted);font-size:13.5px;margin:4px 0 12px">全年每天 1 小时，长期练最省</p><button class="btn-outline" onclick="buyPlan('年卡 59.9 元')">选年卡</button></div>
+  </div>
+  <h2 class="sec-title" style="margin-top:18px">⏱️ 时长包加购 · 练多少扣多少</h2>
+  <p class="note" style="margin-top:0">没买月卡也能单独买，买了月卡练超了再扣分钟包，有效期一年。扣费顺序：先用免费 10 分钟，再用卡当天额度，最后扣分钟包。</p>
+  <div class="scene-grid" style="margin-top:10px">
+    <div class="card report-card" style="text-align:center"><h3 style="margin:0">60 分钟包</h3><div class="big-score" style="font-size:36px">¥6.9</div><p style="color:var(--muted);font-size:13.5px;margin:4px 0 12px">练多少扣多少，有效期一年</p><button class="btn-outline" onclick="buyPlan('60 分钟包 6.9 元')">选60 分钟包</button></div>
+    <div class="card report-card" style="text-align:center;border-color:var(--blue)"><h3 style="margin:0">300 分钟包 · 最划算</h3><div class="big-score" style="font-size:36px">¥29.9</div><p style="color:var(--muted);font-size:13.5px;margin:4px 0 12px">练多少扣多少，有效期一年</p><button class="btn-primary" onclick="buyPlan('300 分钟包 29.9 元')">选300 分钟包</button></div>
+    <div class="card report-card" style="text-align:center"><h3 style="margin:0">1000 分钟包</h3><div class="big-score" style="font-size:36px">¥79.9</div><p style="color:var(--muted);font-size:13.5px;margin:4px 0 12px">练多少扣多少，有效期一年</p><button class="btn-outline" onclick="buyPlan('1000 分钟包 79.9 元')">选1000 分钟包</button></div>
   </div>
   <p class="note">说明：这是 Demo，付费按钮只做演示，不会真的扣钱。正式版才会接入支付、真大模型对话、Azure/讯飞音素级发音评测、云端数据库和防刷机制；本 Demo 的对话为本地规则模拟、发音分为浏览器可测范围内的近似评测、数据只存在你这台设备上。</p>
 </div></section>
